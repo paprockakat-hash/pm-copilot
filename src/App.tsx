@@ -1,12 +1,14 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Gallery } from './gallery/Gallery';
+import { Leads } from './screens/Leads/Leads';
 
 export function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Leads />} />
         <Route path="/gallery" element={<Gallery />} />
-        <Route path="*" element={<Gallery />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
