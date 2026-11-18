@@ -24,6 +24,17 @@ Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accoun
 6. **Copy** comes from the mockups and `src/data/`. Don't invent stats.
 7. **Commits:** small, one working step each, clear message, `npm run check` passing.
 
+## Tokens added or changed vs. the design system
+
+`design-system.md` should be updated to match these:
+
+- `--color-input-bg` — white inputs in light mode, as in the mockups (the design system used `--color-surface`).
+- `--color-selected-bg` — active nav item / selected row tint (was an inline `color-mix`).
+- `--gradient-empty` — the empty-state icon gradient.
+- `--color-danger-fill` — fill for danger buttons. `--color-danger` is a text colour; white on it is 2.3:1 in dark mode.
+- Dark `--color-accent-primary-hover` is indigo-600 (was indigo-400: white text on it is 3.6:1).
+- Upcoming workflow steps use `--color-text-secondary` (mockup used `--color-text-disabled`: 3.4:1 on the page background).
+
 ## Components (`src/components/`)
 
 | Component | Use |

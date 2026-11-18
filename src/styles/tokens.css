@@ -30,6 +30,7 @@
   --color-accent-secondary: var(--p-teal-700);
   --color-danger: var(--p-danger-700);
   --color-danger-bg: var(--p-danger-50);
+  --color-danger-fill: var(--p-danger-700);
   --color-confidence-high-text: var(--p-teal-700);
   --color-confidence-high-bg: var(--p-teal-50);
   --color-confidence-medium-text: var(--p-amber-800);
@@ -62,10 +63,13 @@
   --color-text-disabled: var(--p-neutral-500);
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-500);
-  --color-accent-primary-hover: var(--p-indigo-400);
+  /* Design system had indigo-400 here: white text on it is 3.6:1, below AA. indigo-600 gives 7.9:1. */
+  --color-accent-primary-hover: var(--p-indigo-600);
   --color-accent-secondary: var(--p-teal-300);
   --color-danger: var(--p-danger-300dark);
   --color-danger-bg: #2e1512;
+  /* --color-danger (#ff8a7a) is a text colour; white on it is 2.3:1. Fills use danger-500 (4.7:1). */
+  --color-danger-fill: var(--p-danger-500);
   --color-confidence-high-text: var(--p-teal-300);
   --color-confidence-high-bg: var(--p-teal-900);
   --color-confidence-medium-text: var(--p-amber-300);

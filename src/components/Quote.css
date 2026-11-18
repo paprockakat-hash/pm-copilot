@@ -1,0 +1,14 @@
+.quote {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-border-default);
+}
+.quote__text {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+.quote__attribution { margin-top: 2px; font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }

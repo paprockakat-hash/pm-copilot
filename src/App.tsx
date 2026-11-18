@@ -1,8 +1,13 @@
+import { BrowserRouter, Route, Routes } from 'react-router';
+import { Gallery } from './gallery/Gallery';
+
 export function App() {
   return (
-    <main style={{ padding: 'var(--space-8)' }}>
-      <h1 className="h1">PM Copilot</h1>
-      <p className="caption">Project set up. Components and screens come next.</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/gallery" element={<Gallery />} />
+        <Route path="*" element={<Gallery />} />
+      </Routes>
+    </BrowserRouter>
   );
 }

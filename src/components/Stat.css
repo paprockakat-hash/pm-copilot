@@ -1,0 +1,16 @@
+.stat-grid { display: grid; gap: var(--space-4); margin: 0; }
+.stat-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.stat-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .stat-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Value shows above the label, as in the mockup; the <dt> stays first in the DOM for screen readers. */
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+}
+.stat__value { margin: 0; font-size: 28px; font-weight: 600; line-height: 1.3; }
+.stat__label { margin: 2px 0 0; font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }
