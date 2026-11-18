@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import type { Opportunity } from '../data/types';
 import { Badge, Chip } from './Badge';
 import { Button } from './Button';
@@ -11,6 +12,13 @@ interface OpportunityRowProps {
 }
 
 export function OpportunityRow({ opportunity: o, specCreated, onShowEvidence, onBuildSpec }: OpportunityRowProps) {
+  // "Build spec" disappears once a spec exists; keep keyboard focus on the row's confirmation.
+  const doneRef = useRef<HTMLSpanElement>(null);
+  const wasCreated = useRef(specCreated);
+  useEffect(() => {
+    if (specCreated && !wasCreated.current) doneRef.current?.focus();
+    wasCreated.current = specCreated;
+  }, [specCreated]);
   return (
     <li className="opportunity">
       <span className="opportunity__rank" aria-hidden="true">{o.rank}</span>
@@ -22,7 +30,7 @@ export function OpportunityRow({ opportunity: o, specCreated, onShowEvidence, on
         <Badge confidence={o.confidence}>{o.confidenceLabel}<span className="visually-hidden"> confidence</span></Badge>
         <Chip onClick={onShowEvidence} aria-label={`Evidence for ${o.title}: ${o.evidenceLabel}`}>{o.evidenceLabel}</Chip>
         {specCreated
-          ? <span className="done-label">✓ Spec created</span>
+          ? <span className="done-label" ref={doneRef} tabIndex={-1}>✓ Spec created</span>
           : <Button size="sm" onClick={onBuildSpec} aria-label={`Build spec: ${o.title}`}>Build spec</Button>}
       </div>
     </li>
