@@ -15,7 +15,7 @@
 .button--primary:hover { background: var(--color-accent-primary-hover); }
 .button--secondary { background: transparent; color: var(--color-text-primary); border-color: var(--color-border-interactive); }
 .button--secondary:hover { background: var(--color-surface); }
-.button--ghost { background: transparent; color: var(--color-accent-primary); }
+.button--ghost { background: transparent; color: var(--color-accent-text); }
 .button--ghost:hover { text-decoration: underline; }
 .button--danger { background: var(--color-danger-fill); color: var(--color-text-on-accent); }
 .button:disabled { opacity: 0.4; cursor: not-allowed; }

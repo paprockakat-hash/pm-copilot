@@ -10,8 +10,23 @@ export function Card({ as: Tag = 'div', className = '', ...rest }: CardProps) {
   return <Tag className={`card ${className}`.trim()} {...rest} />;
 }
 
-/** 3-up grid (2-up on tablet, 1-up below). Renders a <ul> when `list` is set. */
-export function CardGrid({ list = false, className = '', ...rest }: HTMLAttributes<HTMLElement> & { list?: boolean }) {
+type CardGridProps = HTMLAttributes<HTMLElement> & {
+  /** Render as a <ul> (children should be <Card as="li">). */
+  list?: boolean;
+  /** Narrowest a card may get before the grid drops a column. */
+  minCardWidth?: 'sm' | 'md';
+};
+
+const MIN_WIDTH = { sm: '200px', md: '260px' } as const;
+
+/** Up to 3 columns, fewer when cards would get narrower than `minCardWidth`. */
+export function CardGrid({ list = false, minCardWidth = 'sm', className = '', style, ...rest }: CardGridProps) {
   const Tag = list ? 'ul' : 'div';
-  return <Tag className={`card-grid ${className}`.trim()} {...rest} />;
+  return (
+    <Tag
+      className={`card-grid ${className}`.trim()}
+      style={{ ...style, ['--card-min' as string]: MIN_WIDTH[minCardWidth] }}
+      {...rest}
+    />
+  );
 }

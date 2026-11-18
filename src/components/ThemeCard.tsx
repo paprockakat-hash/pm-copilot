@@ -31,7 +31,7 @@ export function ThemeCard({ theme, leadCreated, onTurnIntoLead, onDetails, onRej
           <p className="done-label" ref={doneRef} tabIndex={-1}>✓ Lead created</p>
         ) : (
           <>
-            <Button variant="secondary" size="sm" className="theme-card__primary" onClick={onTurnIntoLead}>Turn into lead</Button>
+            <Button variant="secondary" size="sm" className="theme-card__primary" onClick={onTurnIntoLead} aria-label={`Turn into lead: ${theme.name}`}>Turn into lead</Button>
             <Button variant="ghost" size="sm" onClick={onDetails} aria-label={`Details: ${theme.name}`}>Details</Button>
             <Button variant="ghost" size="sm" onClick={onReject} aria-label={`Reject theme: ${theme.name}`}>Reject</Button>
           </>

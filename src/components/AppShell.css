@@ -26,7 +26,7 @@
 }
 .sidebar__item:hover { background: var(--color-bg); }
 .sidebar__item--active,
-.sidebar__item--active:hover { background: var(--color-selected-bg); color: var(--color-accent-primary); }
+.sidebar__item--active:hover { background: var(--color-selected-bg); color: var(--color-accent-text); }
 
 /* Below tablet the sidebar becomes a top bar so content keeps its width. */
 @media (max-width: 767px) {

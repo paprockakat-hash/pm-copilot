@@ -18,4 +18,4 @@
   cursor: pointer;
 }
 .tabs__tab:hover { color: var(--color-text-primary); }
-.tabs__tab[aria-selected='true'] { color: var(--color-accent-primary); border-bottom-color: var(--color-accent-primary); }
+.tabs__tab[aria-selected='true'] { color: var(--color-accent-text); border-bottom-color: var(--color-accent-primary); }

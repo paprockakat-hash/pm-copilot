@@ -9,13 +9,13 @@
 }
 .card:hover { box-shadow: var(--shadow-sm); }
 
+/* Up to 3 columns; drops a column whenever cards would get narrower than --card-min. */
 .card-grid {
+  --card-min: 200px;
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--card-min), calc((100% - 2 * var(--space-6)) / 3)), 1fr));
   gap: var(--space-6);
 }
-@media (max-width: 1024px) { .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .card-grid { grid-template-columns: minmax(0, 1fr); } }

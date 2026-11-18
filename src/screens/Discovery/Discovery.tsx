@@ -62,7 +62,7 @@ export function Discovery() {
             <section className="section" aria-labelledby="themes-title">
               <h2 className="h2" id="themes-title">Themes</h2>
               {themes.length ? (
-                <CardGrid>
+                <CardGrid minCardWidth="md">
                   {themes.map((t) => (
                     <ThemeCard
                       key={t.id}

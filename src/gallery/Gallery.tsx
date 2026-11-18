@@ -118,7 +118,7 @@ export function Gallery() {
       </Specimen>
 
       <Specimen name="ThemeCard">
-        <CardGrid>
+        <CardGrid minCardWidth="md">
           <ThemeCard theme={THEMES[0]} leadCreated={false} onTurnIntoLead={() => {}} onDetails={() => setPanel(true)} onReject={() => {}} />
           <ThemeCard theme={THEMES[1]} leadCreated={false} onTurnIntoLead={() => {}} onDetails={() => setPanel(true)} onReject={() => {}} />
           <ThemeCard theme={THEMES[2]} leadCreated onTurnIntoLead={() => {}} onDetails={() => {}} onReject={() => {}} />

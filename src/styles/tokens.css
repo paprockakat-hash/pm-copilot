@@ -27,6 +27,8 @@
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-600);
   --color-accent-primary-hover: var(--p-indigo-700);
+  /* Accent used as TEXT (links, ghost buttons, selected tab/nav). Same as the fill in light mode. */
+  --color-accent-text: var(--p-indigo-600);
   --color-accent-secondary: var(--p-teal-700);
   --color-danger: var(--p-danger-700);
   --color-danger-bg: var(--p-danger-50);
@@ -65,6 +67,8 @@
   --color-accent-primary: var(--p-indigo-500);
   /* Design system had indigo-400 here: white text on it is 3.6:1, below AA. indigo-600 gives 7.9:1. */
   --color-accent-primary-hover: var(--p-indigo-600);
+  /* indigo-500 text on dark surfaces is 2.6–3.5:1; indigo-300 is 5.7–7.5:1. */
+  --color-accent-text: var(--p-indigo-300);
   --color-accent-secondary: var(--p-teal-300);
   --color-danger: var(--p-danger-300dark);
   --color-danger-bg: #2e1512;
