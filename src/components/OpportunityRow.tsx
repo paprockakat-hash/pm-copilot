@@ -1,7 +1,7 @@
-import { useEffect, useRef } from 'react';
 import type { Opportunity } from '../data/types';
 import { Badge, Chip } from './Badge';
 import { Button } from './Button';
+import { useFocusWhenTurnedOn } from '../lib/focus';
 import './OpportunityRow.css';
 
 interface OpportunityRowProps {
@@ -12,13 +12,8 @@ interface OpportunityRowProps {
 }
 
 export function OpportunityRow({ opportunity: o, specCreated, onShowEvidence, onBuildSpec }: OpportunityRowProps) {
-  // "Build spec" disappears once a spec exists; keep keyboard focus on the row's confirmation.
-  const doneRef = useRef<HTMLSpanElement>(null);
-  const wasCreated = useRef(specCreated);
-  useEffect(() => {
-    if (specCreated && !wasCreated.current) doneRef.current?.focus();
-    wasCreated.current = specCreated;
-  }, [specCreated]);
+  // The action button disappears once done; keep keyboard focus on the confirmation that replaces it.
+  const doneRef = useFocusWhenTurnedOn<HTMLSpanElement>(specCreated);
   return (
     <li className="opportunity">
       <span className="opportunity__rank" aria-hidden="true">{o.rank}</span>

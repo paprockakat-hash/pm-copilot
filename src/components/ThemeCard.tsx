@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
 import type { Theme } from '../data/types';
 import { Badge } from './Badge';
 import { Button } from './Button';
 import { Card } from './Card';
 import { Quote } from './Quote';
+import { useFocusWhenTurnedOn } from '../lib/focus';
 import './ThemeCard.css';
 
 interface ThemeCardProps {
@@ -16,13 +16,8 @@ interface ThemeCardProps {
 
 export function ThemeCard({ theme, leadCreated, onTurnIntoLead, onDetails, onReject }: ThemeCardProps) {
   const headingId = `${theme.id}-title`;
-  // The action buttons disappear once a lead exists; move keyboard focus to the confirmation instead of losing it.
-  const doneRef = useRef<HTMLParagraphElement>(null);
-  const wasCreated = useRef(leadCreated);
-  useEffect(() => {
-    if (leadCreated && !wasCreated.current) doneRef.current?.focus();
-    wasCreated.current = leadCreated;
-  }, [leadCreated]);
+  // The action button disappears once done; keep keyboard focus on the confirmation that replaces it.
+  const doneRef = useFocusWhenTurnedOn<HTMLParagraphElement>(leadCreated);
   return (
     <Card as="section" className="theme-card" aria-labelledby={headingId}>
       <div className="theme-card__head">
