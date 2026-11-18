@@ -1,0 +1,79 @@
+/* Design tokens, copied from ../design-system.html and ../design-system.md (v2).
+   The ONLY file allowed to contain colour values. Components use semantic tokens
+   (--color-*, --scrim, --shadow-*), never the --p-* primitives directly. */
+:root {
+  /* primitives */
+  --p-indigo-50:#eef0fb; --p-indigo-100:#dde1f7; --p-indigo-200:#b9c0ef; --p-indigo-300:#94a0e6;
+  --p-indigo-400:#6f7fde; --p-indigo-500:#4f5fd1; --p-indigo-600:#4147b3; --p-indigo-700:#343a8f;
+  --p-indigo-800:#272c6b; --p-indigo-900:#1a1e47; --p-indigo-950:#110e2e;
+  --p-teal-50:#e6f7f4; --p-teal-100:#c3ece4; --p-teal-200:#8fdbcc; --p-teal-300:#5cc9b3;
+  --p-teal-400:#3fb49c; --p-teal-600:#2b9684; --p-teal-700:#1f786a; --p-teal-900:#163f38;
+  --p-lavender-300:#b3b0e8;
+  --p-amber-50:#fdf3e0; --p-amber-300:#f3c969; --p-amber-800:#7a4e05; --p-amber-900:#3d2e0a;
+  --p-danger-50:#fdeceb; --p-danger-500:#d33d2c; --p-danger-700:#b3261b; --p-danger-300dark:#ff8a7a;
+  --p-neutral-0:#ffffff; --p-neutral-50:#f7f7fb; --p-neutral-100:#eeeef5; --p-neutral-300:#c9c9dc;
+  --p-neutral-400:#a9a8c2; --p-neutral-500:#8784a3; --p-neutral-600:#5f5d79; --p-neutral-900:#1c1b29;
+  --p-indigo-border-dark:#332f5e; --p-indigo-borderInteractive-dark:#6f67ae;
+
+  /* semantic — light (default) */
+  --color-bg: var(--p-neutral-50);
+  --color-surface: var(--p-neutral-100);
+  --color-input-bg: var(--p-neutral-0);
+  --color-border-default: var(--p-neutral-300);
+  --color-border-interactive: var(--p-neutral-500);
+  --color-text-primary: var(--p-neutral-900);
+  --color-text-secondary: var(--p-neutral-600);
+  --color-text-disabled: var(--p-neutral-500);
+  --color-text-on-accent: #ffffff;
+  --color-accent-primary: var(--p-indigo-600);
+  --color-accent-primary-hover: var(--p-indigo-700);
+  --color-accent-secondary: var(--p-teal-700);
+  --color-danger: var(--p-danger-700);
+  --color-danger-bg: var(--p-danger-50);
+  --color-confidence-high-text: var(--p-teal-700);
+  --color-confidence-high-bg: var(--p-teal-50);
+  --color-confidence-medium-text: var(--p-amber-800);
+  --color-confidence-medium-bg: var(--p-amber-50);
+  --color-confidence-low-text: var(--p-neutral-600);
+  --color-confidence-low-bg: var(--p-neutral-100);
+  --color-focus-ring: var(--p-indigo-600);
+  --scrim: rgba(17,14,46,.5);
+  --shadow-sm: 0 1px 2px rgba(17,14,46,.08);
+  --shadow-md: 0 4px 16px rgba(17,14,46,.14);
+  --gradient-empty: linear-gradient(135deg, var(--p-indigo-600), var(--p-teal-700));
+  --color-selected-bg: color-mix(in srgb, var(--color-accent-primary) 12%, var(--color-surface));
+
+  /* type + spacing + radius + motion */
+  --font-sans: -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+  --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
+  --duration-fast:120ms; --duration-base:200ms;
+}
+
+[data-theme="dark"] {
+  --color-bg: var(--p-indigo-950);
+  --color-surface: var(--p-indigo-900);
+  --color-input-bg: var(--p-indigo-950);
+  --color-border-default: var(--p-indigo-border-dark);
+  --color-border-interactive: var(--p-indigo-borderInteractive-dark);
+  --color-text-primary: var(--p-neutral-50);
+  --color-text-secondary: var(--p-neutral-300);
+  --color-text-disabled: var(--p-neutral-500);
+  --color-text-on-accent: #ffffff;
+  --color-accent-primary: var(--p-indigo-500);
+  --color-accent-primary-hover: var(--p-indigo-400);
+  --color-accent-secondary: var(--p-teal-300);
+  --color-danger: var(--p-danger-300dark);
+  --color-danger-bg: #2e1512;
+  --color-confidence-high-text: var(--p-teal-300);
+  --color-confidence-high-bg: var(--p-teal-900);
+  --color-confidence-medium-text: var(--p-amber-300);
+  --color-confidence-medium-bg: var(--p-amber-900);
+  --color-confidence-low-text: var(--p-neutral-300);
+  --color-confidence-low-bg: var(--p-indigo-900);
+  --color-focus-ring: var(--p-teal-300);
+  --scrim: rgba(0,0,0,.65);
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.55);
+}

@@ -1,0 +1,59 @@
+# PM Copilot
+
+Front-end prototype of the AI Product Discovery Tool. The product brief is `../brief.md`; the design system is `../design-system.md` (live reference: `../design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
+
+Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accounts, no real AI: every output is mock data in `src/data/`. State is kept in localStorage only (brief non-goal: no persistence beyond the browser).
+
+## Run and test
+
+- `npm install` once.
+- `npm run dev` starts the app at http://localhost:5173 (the component gallery is at `/gallery`).
+- `npm run check` runs everything, and must pass before every commit:
+  - `npm run check:tokens` fails on any hard-coded colour outside `src/styles/tokens.css`.
+  - `npm test` runs the Vitest unit tests (`*.test.ts`).
+  - `npm run build` type-checks (`tsc -b`) and builds to `dist/`.
+- To see dark mode, add `?theme=dark` to the URL (or `?theme=light`); otherwise the app follows the OS setting.
+
+## Rules
+
+1. **Tokens only.** Every colour, spacing, radius, font, shadow and duration comes from a CSS variable in `src/styles/tokens.css`. No hex, rgb or named colours anywhere else (the token check enforces colours). Use semantic tokens (`--color-*`, `--scrim`, `--shadow-*`), never the `--p-*` primitives. If a value is missing, add a semantic token to `tokens.css` with BOTH a light and a `[data-theme="dark"]` value, and note it in this file.
+2. **Reuse components.** Build screens from `src/components/`. If a screen needs something new and reusable, add it as a component and add it to the gallery (`src/gallery/Gallery.tsx`) in the same change.
+3. **One CSS file per component**, beside it (`Button.tsx` + `Button.css`). Class names start with the component's name (`.button`, `.button--primary`). Screens may have their own `Screen.css` for layout only.
+4. **Accessible by default.** Use real `<button>`, `<a>`, `<label>` + `<input>`. Icon-only buttons get `aria-label`. Modals and side panels use the `Modal`/`SidePanel` components (native `<dialog>`: focus trap, Escape and focus return come for free). Keep a visible focus ring (`--color-focus-ring`). Text contrast 4.5:1 (design-system.md lists the verified pairs).
+5. **Layout targets:** desktop first, works down to tablet (768px). Below that, nothing may overflow or overlap, but there is no dedicated phone layout (brief non-goal).
+6. **Copy** comes from the mockups and `src/data/`. Don't invent stats.
+7. **Commits:** small, one working step each, clear message, `npm run check` passing.
+
+## Components (`src/components/`)
+
+| Component | Use |
+| --- | --- |
+| `AppShell` | Sidebar + main content column; every screen renders inside it |
+| `Sidebar` | Wordmark and main nav (Leads, Discovery, Connectors) |
+| `PageHeader` | H1, subtitle, optional actions, breadcrumb and back link |
+| `Button` | `variant`: primary, secondary, ghost, danger; `size`: md, sm |
+| `IconButton` | Square icon-only button, needs `label` |
+| `Card` | Surface card; `CardGrid` lays cards out 3-up |
+| `StatGrid` / `Stat` | "At a glance" number tiles |
+| `Badge` | Confidence badge: high, medium, low |
+| `Chip` | Text button for evidence links ("6 quotes, 2 metrics") |
+| `Quote` | Customer quote in serif italic with attribution |
+| `Field` | Label + text input or textarea |
+| `Modal` | Centered dialog with title, body and footer actions |
+| `SidePanel` | Right-hand drawer dialog (theme details, evidence) |
+| `Tabs` | Underlined tab list with arrow-key navigation |
+| `Menu` | Kebab (⋮) button with a dropdown of actions |
+| `EmptyState` | Icon, title, message and an action |
+| `WorkflowSteps` | The discovery cycle progress row |
+| `ThemeCard` | Discovery theme with badge, quote and actions |
+| `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
+| `SourceRow` | Connector row with avatar, status and connect action |
+
+## Folders
+
+- `src/styles/` — `tokens.css` (design tokens), `base.css` (page basics, type classes `.h1 .h2 .h3 .caption`)
+- `src/components/` — reusable UI, each with its CSS
+- `src/screens/` — one folder per route: Leads, LeadWorkspace, Discovery, Connections
+- `src/gallery/` — component gallery page at `/gallery`
+- `src/data/` — mock dataset and its types
+- `src/lib/` — localStorage hook, theme helper
