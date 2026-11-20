@@ -26,7 +26,7 @@ Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accoun
 
 ## Tokens added or changed vs. the design system
 
-`design-system.md` should be updated to match these:
+These are now part of the design system (v2.1, see the changelog in `../design-system.md`); keep `tokens.css`, `design-system.md` and `design-system.html` in sync when tokens change:
 
 - `--color-input-bg` — white inputs in light mode, as in the mockups (the design system used `--color-surface`).
 - `--color-selected-bg` — active nav item / selected row tint (was an inline `color-mix`).
