@@ -14,6 +14,10 @@ Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accoun
   - `npm run build` type-checks (`tsc -b`) and builds to `dist/`.
 - To see dark mode, add `?theme=dark` to the URL (or `?theme=light`); otherwise the app follows the OS setting.
 
+## Deploy
+
+Vercel project `appappapp/pm-copilot` deploys every push to `main` to production (https://pm-copilot-pi.vercel.app). `vercel.json` rewrites every path to `index.html` so react-router's routes (`/discovery`, `/leads/:id`, …) load when opened directly; real files such as `/assets/*` are still served first. Keep it when adding routes.
+
 ## Rules
 
 1. **Tokens only.** Every colour, spacing, radius, font, shadow and duration comes from a CSS variable in `src/styles/tokens.css`. No hex, rgb or named colours anywhere else (the token check enforces colours). Use semantic tokens (`--color-*`, `--scrim`, `--shadow-*`), never the `--p-*` primitives. If a value is missing, add a semantic token to `tokens.css` with BOTH a light and a `[data-theme="dark"]` value, and note it in this file.
