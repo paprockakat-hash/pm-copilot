@@ -9,6 +9,21 @@
 }
 .card:hover { box-shadow: var(--shadow-sm); }
 
+/* Whole card is a link (Leads). Stronger hover so it reads as clickable. */
+.card--interactive {
+  position: relative;
+  transition: box-shadow var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+.card--interactive:hover { box-shadow: var(--shadow-md); border-color: var(--color-border-interactive); }
+
+.card__link { color: var(--color-text-primary); text-decoration: none; }
+/* Stretch the link's click area over the whole card. */
+.card__link::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-md); }
+.card__link:focus-visible { outline: none; }
+.card__link:focus-visible::after { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+/* Keep other controls (the ⋮ menu) above the stretched link. */
+.card--interactive .menu { z-index: 2; }
+
 /* Up to 3 columns; drops a column whenever cards would get narrower than --card-min. */
 .card-grid {
   --card-min: 200px;

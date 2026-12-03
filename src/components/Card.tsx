@@ -1,13 +1,25 @@
 import type { HTMLAttributes, ReactNode } from 'react';
+import { Link } from 'react-router';
 import './Card.css';
 
 type CardProps = HTMLAttributes<HTMLElement> & {
   as?: 'div' | 'li' | 'section' | 'article';
+  /** The whole card opens a page: stronger hover (shadow + border). Put a `CardLink` inside. */
+  interactive?: boolean;
   children: ReactNode;
 };
 
-export function Card({ as: Tag = 'div', className = '', ...rest }: CardProps) {
-  return <Tag className={`card ${className}`.trim()} {...rest} />;
+export function Card({ as: Tag = 'div', interactive = false, className = '', ...rest }: CardProps) {
+  return <Tag className={`card${interactive ? ' card--interactive' : ''} ${className}`.trim()} {...rest} />;
+}
+
+/**
+ * The link inside an interactive card. Its click area stretches over the whole card,
+ * while screen readers still hear it as the card's title. Other controls in the card
+ * (like a Menu) stay clickable on top of it.
+ */
+export function CardLink({ to, children }: { to: string; children: ReactNode }) {
+  return <Link to={to} className="card__link">{children}</Link>;
 }
 
 type CardGridProps = HTMLAttributes<HTMLElement> & {

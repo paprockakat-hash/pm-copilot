@@ -1,5 +1,3 @@
 .lead-card { gap: var(--space-2); }
 .lead-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
 .lead-card__head .h3 { min-width: 0; }
-.lead-card__link { color: var(--color-text-primary); text-decoration: none; }
-.lead-card__link:hover { text-decoration: underline; }
