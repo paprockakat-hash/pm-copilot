@@ -49,7 +49,7 @@ These are now part of the design system (v2.1, see the changelog in `../design-s
 | `PageHeader` | H1, subtitle, optional actions, breadcrumb and back link |
 | `Button` | `variant`: primary, secondary, ghost, danger; `size`: md, sm |
 | `IconButton` | Square icon-only button, needs `label` |
-| `Card` | Surface card; `CardGrid` lays cards out 3-up |
+| `Card` | Surface card; `CardGrid` lays cards out 3-up. `interactive` + a `CardLink` inside makes the whole card a link with the stronger hover (Leads) |
 | `StatGrid` / `Stat` | "At a glance" number tiles |
 | `Badge` | Confidence badge: high, medium, low |
 | `Chip` | Text button for evidence links ("6 quotes, 2 metrics") |

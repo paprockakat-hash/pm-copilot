@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Badge, Chip } from '../components/Badge';
 import { Button, IconButton } from '../components/Button';
-import { Card, CardGrid } from '../components/Card';
+import { Card, CardGrid, CardLink } from '../components/Card';
 import { Modal, PanelSubhead, SidePanel } from '../components/Dialog';
 import { EmptyState } from '../components/EmptyState';
 import { Field } from '../components/Field';
@@ -76,12 +76,12 @@ export function Gallery() {
         </div>
       </Specimen>
 
-      <Specimen name="Card and CardGrid">
+      <Specimen name="Card (interactive), CardLink and CardGrid">
         <CardGrid list>
           {['Q3 churn signals', 'Onboarding drop-off audit', 'Enterprise tier expansion ask'].map((name) => (
-            <Card as="li" key={name} className="gallery__card">
+            <Card as="li" key={name} interactive className="gallery__card">
               <div className="gallery__card-head">
-                <h3 className="h3">{name}</h3>
+                <h3 className="h3"><CardLink to="/leads/q3-churn">{name}</CardLink></h3>
                 <Menu label={`More actions for ${name}`} actions={[{ label: 'Rename', onSelect: () => {} }, { label: 'Delete', onSelect: () => {}, danger: true }]} />
               </div>
               <p className="caption">Edited 2 hours ago · Opportunities</p>

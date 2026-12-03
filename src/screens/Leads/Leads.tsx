@@ -1,8 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
-import { Card, CardGrid } from '../../components/Card';
+import { Card, CardGrid, CardLink } from '../../components/Card';
 import { Modal } from '../../components/Dialog';
 import { Field } from '../../components/Field';
 import { Menu } from '../../components/Menu';
@@ -49,9 +48,9 @@ export function Leads() {
 
       <CardGrid list aria-label="Leads">
         {leads.map((lead) => (
-          <Card as="li" key={lead.id} className="lead-card">
+          <Card as="li" key={lead.id} interactive className="lead-card">
             <div className="lead-card__head">
-              <h3 className="h3"><Link className="lead-card__link" to={`/leads/${lead.id}`}>{lead.name}</Link></h3>
+              <h3 className="h3"><CardLink to={`/leads/${lead.id}`}>{lead.name}</CardLink></h3>
               <Menu
                 label={`More actions for ${lead.name}`}
                 actions={[
