@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Product Discovery Tool — Design System v2.1</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    /* primitives */
+    --p-indigo-50:#eef0fb; --p-indigo-100:#dde1f7; --p-indigo-200:#b9c0ef; --p-indigo-300:#94a0e6;
+    --p-indigo-400:#6f7fde; --p-indigo-500:#4f5fd1; --p-indigo-600:#4147b3; --p-indigo-700:#343a8f;
+    --p-indigo-800:#272c6b; --p-indigo-900:#1a1e47; --p-indigo-950:#110e2e;
+    --p-teal-50:#e6f7f4; --p-teal-100:#c3ece4; --p-teal-200:#8fdbcc; --p-teal-300:#5cc9b3;
+    --p-teal-400:#3fb49c; --p-teal-600:#2b9684; --p-teal-700:#1f786a; --p-teal-900:#163f38;
+    --p-lavender-300:#b3b0e8;
+    --p-amber-50:#fdf3e0; --p-amber-300:#f3c969; --p-amber-800:#7a4e05; --p-amber-900:#3d2e0a;
+    --p-danger-50:#fdeceb; --p-danger-500:#d33d2c; --p-danger-700:#b3261b; --p-danger-300dark:#ff8a7a;
+    --p-neutral-0:#ffffff; --p-neutral-50:#f7f7fb; --p-neutral-100:#eeeef5; --p-neutral-300:#c9c9dc;
+    --p-neutral-400:#a9a8c2; --p-neutral-500:#8784a3; --p-neutral-600:#5f5d79; --p-neutral-900:#1c1b29;
+    --p-indigo-border-dark:#332f5e; --p-indigo-borderInteractive-dark:#6f67ae;
+
+    /* semantic — light mode (default) */
+    --color-bg: var(--p-neutral-50);
+    --color-surface: var(--p-neutral-100);
+    --color-border-default: var(--p-neutral-300);
+    --color-border-interactive: var(--p-neutral-500);
+    --color-text-primary: var(--p-neutral-900);
+    --color-text-secondary: var(--p-neutral-600);
+    --color-text-disabled: var(--p-neutral-500);
+    --color-text-on-accent: #ffffff;
+    --color-accent-primary: var(--p-indigo-600);
+    --color-accent-primary-hover: var(--p-indigo-700);
+    --color-accent-text: var(--p-indigo-600);
+    --color-accent-secondary: var(--p-teal-700);
+    --color-danger: var(--p-danger-700);
+    --color-danger-bg: var(--p-danger-50);
+    --color-danger-fill: var(--p-danger-700);
+    --color-input-bg: var(--p-neutral-0);
+    --color-confidence-high-text: var(--p-teal-700);
+    --color-confidence-high-bg: var(--p-teal-50);
+    --color-confidence-medium-text: var(--p-amber-800);
+    --color-confidence-medium-bg: var(--p-amber-50);
+    --color-confidence-low-text: var(--p-neutral-600);
+    --color-confidence-low-bg: var(--p-neutral-100);
+    --color-focus-ring: var(--p-indigo-600);
+    --scrim: rgba(17,14,46,.5);
+    --shadow-sm: 0 1px 2px rgba(17,14,46,.08);
+    --shadow-md: 0 4px 16px rgba(17,14,46,.14);
+    --color-selected-bg: color-mix(in srgb, var(--color-accent-primary) 12%, var(--color-surface));
+    --gradient-empty: linear-gradient(135deg, var(--p-indigo-600), var(--p-teal-700));
+
+    /* type + spacing + radius + motion */
+    --font-sans: -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
+    --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
+    --duration-fast:120ms; --duration-base:200ms;
+  }
+
+  [data-theme="dark"] {
+    --color-bg: var(--p-indigo-950);
+    --color-surface: var(--p-indigo-900);
+    --color-border-default: var(--p-indigo-border-dark);
+    --color-border-interactive: var(--p-indigo-borderInteractive-dark);
+    --color-text-primary: var(--p-neutral-50);
+    --color-text-secondary: var(--p-neutral-300);
+    --color-text-disabled: var(--p-neutral-500);
+    --color-text-on-accent: #ffffff;
+    --color-accent-primary: var(--p-indigo-500);
+    --color-accent-primary-hover: var(--p-indigo-600);
+    --color-accent-text: var(--p-indigo-300);
+    --color-accent-secondary: var(--p-teal-300);
+    --color-danger: var(--p-danger-300dark);
+    --color-danger-bg: #2e1512;
+    --color-danger-fill: var(--p-danger-500);
+    --color-input-bg: var(--p-indigo-950);
+    --color-confidence-high-text: var(--p-teal-300);
+    --color-confidence-high-bg: var(--p-teal-900);
+    --color-confidence-medium-text: var(--p-amber-300);
+    --color-confidence-medium-bg: var(--p-amber-900);
+    --color-confidence-low-text: var(--p-neutral-300);
+    --color-confidence-low-bg: var(--p-indigo-900);
+    --color-focus-ring: var(--p-teal-300);
+    --scrim: rgba(0,0,0,.65);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.4);
+    --shadow-md: 0 4px 20px rgba(0,0,0,.55);
+    --color-selected-bg: color-mix(in srgb, var(--color-accent-primary) 12%, var(--color-surface));
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    margin: 0;
+    padding: var(--space-8) var(--space-8) var(--space-16);
+    transition: background var(--duration-base) ease-out, color var(--duration-base) ease-out;
+  }
+  h1 { font-size: 28px; font-weight: 600; margin: 0 0 var(--space-2); }
+  h2 { font-size: 20px; font-weight: 600; margin: var(--space-12) 0 var(--space-4); border-bottom: 1px solid var(--color-border-default); padding-bottom: var(--space-2); }
+  h3 { font-size: 16px; font-weight: 600; margin: 0 0 var(--space-2); }
+  p.lede { font-size: 14px; line-height: 1.6; color: var(--color-text-secondary); max-width: 720px; }
+  .caption { font-size: 12px; color: var(--color-text-secondary); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-start; }
+  .col { display: flex; flex-direction: column; gap: var(--space-2); }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { text-align: left; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border-default); }
+  th { color: var(--color-text-secondary); font-weight: 600; }
+
+  .swatch { width: 120px; }
+  .swatch-fill { height: 48px; border-radius: var(--radius-sm); border: 1px solid var(--color-border-default); }
+  .swatch-label { font-size: 11px; color: var(--color-text-secondary); margin-top: 4px; }
+
+  .theme-toggle {
+    position: fixed; top: var(--space-4); right: var(--space-4);
+    background: var(--color-surface); border: 1px solid var(--color-border-interactive);
+    color: var(--color-text-primary); border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-4); font-size: 13px; cursor: pointer; z-index: 50;
+    box-shadow: var(--shadow-sm);
+  }
+  .theme-toggle:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+  /* Button */
+  .btn { font-family: var(--font-sans); font-size: 14px; font-weight: 600; border-radius: var(--radius-md);
+    height: 40px; padding: 0 var(--space-4); cursor: pointer; border: 1px solid transparent;
+    transition: background var(--duration-fast) ease-out, opacity var(--duration-fast) ease-out; }
+  .btn.sm { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+  .btn:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+  .btn-primary { background: var(--color-accent-primary); color: var(--color-text-on-accent); }
+  .btn-primary:hover { background: var(--color-accent-primary-hover); }
+  .btn-secondary { background: transparent; color: var(--color-text-primary); border-color: var(--color-border-interactive); }
+  .btn-secondary:hover { background: var(--color-surface); }
+  .btn-ghost { background: transparent; color: var(--color-accent-text); }
+  .btn-ghost:hover { text-decoration: underline; }
+  .btn-danger { background: var(--color-danger-fill); color: var(--color-text-on-accent); }
+  .btn[disabled] { opacity: .4; cursor: not-allowed; }
+
+  /* Input / Select */
+  .field { display: flex; flex-direction: column; gap: var(--space-1); width: 220px; }
+  .field label { font-size: 12px; font-weight: 600; color: var(--color-text-secondary); }
+  .field input, .field select { font-family: var(--font-sans); font-size: 14px; height: 40px; padding: 0 var(--space-3);
+    border-radius: var(--radius-sm); border: 1px solid var(--color-border-interactive);
+    background: var(--color-input-bg); color: var(--color-text-primary); }
+  .field input:hover, .field select:hover { border-color: var(--color-text-secondary); }
+  .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; border-color: var(--color-accent-primary); }
+  .field input[disabled] { color: var(--color-text-disabled); border-color: var(--color-border-default); background: var(--color-bg); }
+  .field.error input { border-color: var(--color-danger); }
+  .field .helper { font-size: 12px; color: var(--color-text-secondary); }
+  .field.error .helper { color: var(--color-danger); }
+
+  /* Checkbox / Toggle */
+  .checkbox { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; }
+  .checkbox input { width: 18px; height: 18px; accent-color: var(--color-accent-primary); }
+  .checkbox input:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+  .toggle { position: relative; display: inline-flex; align-items: center; width: 40px; height: 22px; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle .track { position: absolute; inset: 0; background: var(--color-border-default); border-radius: 12px; transition: background var(--duration-fast); }
+  .toggle .track::after { content: ""; position: absolute; width: 16px; height: 16px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: transform var(--duration-fast); }
+  .toggle input:checked + .track { background: var(--color-accent-primary); }
+  .toggle input:checked + .track::after { transform: translateX(18px); }
+  .toggle input:focus-visible + .track { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+  /* Card / list item */
+  .card { background: var(--color-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-4); width: 260px; }
+  .card.hoverable:hover { box-shadow: var(--shadow-sm); cursor: pointer; }
+  .card.selected { border: 2px solid var(--color-accent-primary); }
+  .list { background: var(--color-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); overflow: hidden; width: 320px; }
+  .list-item { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); font-size: 14px; border-bottom: 1px solid var(--color-border-default); }
+  .list-item:last-child { border-bottom: none; }
+  .list-item:hover { background: var(--color-bg); cursor: pointer; }
+  .list-item.selected { background: var(--color-selected-bg); }
+  .list-item .meta { margin-left: auto; font-size: 12px; color: var(--color-text-secondary); }
+
+  /* Nav bar + stepper */
+  .navbar { display: flex; align-items: center; gap: var(--space-6); background: var(--color-bg); border-bottom: 1px solid var(--color-border-default); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); }
+  .wordmark { font-weight: 700; font-size: 14px; }
+  .stepper { display: flex; gap: var(--space-6); list-style: none; margin: 0; padding: 0; font-size: 13px; }
+  .stepper li.upcoming { color: var(--color-text-secondary); }
+  .stepper li.current { color: var(--color-accent-text); font-weight: 600; text-decoration: underline; }
+  .stepper li.complete { color: var(--color-text-primary); cursor: pointer; }
+  .stepper li.complete:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+
+  /* Modal */
+  .modal-demo { position: relative; width: 100%; max-width: 480px; }
+  .scrim { background: var(--scrim); border-radius: var(--radius-lg); padding: var(--space-8); display: flex; justify-content: center; }
+  .modal { background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); padding: var(--space-6); width: 320px; }
+  .modal .foot { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-6); }
+
+  /* Empty state */
+  .empty { text-align: center; padding: var(--space-8); border: 1px dashed var(--color-border-default); border-radius: var(--radius-md); max-width: 320px; }
+  .empty .icon { width: 40px; height: 40px; margin: 0 auto var(--space-3); border-radius: 50%; background: var(--gradient-empty); }
+
+  /* Toast */
+  .toast { display: flex; align-items: center; gap: var(--space-3); background: var(--color-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); box-shadow: var(--shadow-md); padding: var(--space-3) var(--space-4); width: 320px; font-size: 13px; }
+  .toast .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .toast.success .dot { background: var(--color-confidence-high-text); }
+  .toast.error .dot { background: var(--color-danger); }
+  .toast.info .dot { background: var(--color-accent-secondary); }
+  .toast .action { margin-left: auto; color: var(--color-accent-text); font-weight: 600; cursor: pointer; }
+
+  /* Upload dropzone */
+  .dropzone { border: 2px dashed var(--color-border-interactive); border-radius: var(--radius-md); padding: var(--space-8); text-align: center; width: 360px; font-size: 14px; color: var(--color-text-secondary); }
+  .dropzone.drag { border-color: var(--color-accent-primary); background: color-mix(in srgb, var(--color-accent-primary) 8%, var(--color-bg)); }
+  .dropzone.error { border-color: var(--color-danger); color: var(--color-danger); border-style: solid; }
+  .dropzone.filled { text-align: left; }
+  .file-row { display: flex; align-items: center; gap: var(--space-2); font-size: 13px; padding: var(--space-1) 0; }
+
+  /* Theme card / quote / badges / opportunity / evidence / tags */
+  .quote { font-family: var(--font-serif); font-style: italic; font-size: 15px; line-height: 1.5; border-left: 3px solid var(--color-border-default); padding-left: var(--space-3); margin: var(--space-2) 0; color: var(--color-text-primary); }
+  .attribution { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+  .badge.high { color: var(--color-confidence-high-text); background: var(--color-confidence-high-bg); }
+  .badge.medium { color: var(--color-confidence-medium-text); background: var(--color-confidence-medium-bg); }
+  .badge.low { color: var(--color-confidence-low-text); background: var(--color-confidence-low-bg); }
+  .chip { background: none; border: none; color: var(--color-accent-secondary); font-size: 13px; cursor: pointer; padding: 0; }
+  .chip:hover { text-decoration: underline; }
+  .chip:focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 2px; }
+  .opp-row { display: flex; align-items: center; gap: var(--space-4); background: var(--color-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: var(--space-4); }
+  .opp-rank { font-size: 20px; font-weight: 700; color: var(--color-text-secondary); width: 24px; }
+  .tag { display: inline-block; font-size: 12px; background: var(--color-surface); border: 1px solid var(--color-border-default); color: var(--color-text-secondary); padding: 2px 10px; border-radius: 999px; }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" aria-pressed="false">🌙 Toggle dark mode</button>
+
+<h1>AI Product Discovery Tool — Design System v2.1</h1>
+<p class="lede">Palette and mood inspired by Shopify Polaris's aurora-night illustration — deep indigo ink, teal aurora accent, calm periwinkle — reinterpreted as "data first, clear and calm" for a dense PM tool. Toggle dark mode above; every token below swaps live. Tokens are documented in full, with verified WCAG AA contrast, in <code>design-system.md</code>.</p>
+
+<h2>Color — semantic tokens</h2>
+<div class="row" id="swatchRow"></div>
+
+<h2>Typography</h2>
+<div class="col">
+  <div style="font-size:28px; font-weight:600;">H1 — Screen titles</div>
+  <div style="font-size:20px; font-weight:600;">H2 — Section headers</div>
+  <div style="font-size:16px; font-weight:600;">H3 — Card / row titles</div>
+  <div style="font-size:14px; line-height:1.6;">Body — default interface text, 14px / 1.6</div>
+  <div class="caption">Caption — metadata, attributions, hints, 12px</div>
+  <div class="quote">"Quote — pulled customer language, 15px italic serif." <div class="attribution">— Interview, Head of Ops</div></div>
+</div>
+
+<h2>Spacing</h2>
+<div class="row" style="align-items:flex-end;">
+  <div class="col"><div style="width:4px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">4</span></div>
+  <div class="col"><div style="width:8px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">8</span></div>
+  <div class="col"><div style="width:12px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">12</span></div>
+  <div class="col"><div style="width:16px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">16</span></div>
+  <div class="col"><div style="width:24px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">24</span></div>
+  <div class="col"><div style="width:32px;height:24px;background:var(--color-accent-primary);"></div><span class="caption">32</span></div>
+</div>
+
+<h2>Button</h2>
+<div class="row">
+  <button class="btn btn-primary">Primary</button>
+  <button class="btn btn-secondary">Secondary</button>
+  <button class="btn btn-ghost">Ghost</button>
+  <button class="btn btn-danger">Danger</button>
+  <button class="btn btn-primary sm">Small primary</button>
+  <button class="btn btn-primary" disabled>Disabled</button>
+</div>
+
+<h2>Input &amp; Select</h2>
+<div class="row">
+  <div class="field">
+    <label for="i1">Project name</label>
+    <input id="i1" type="text" placeholder="e.g. Q3 churn study">
+  </div>
+  <div class="field error">
+    <label for="i2">Workspace URL</label>
+    <input id="i2" type="text" value="not-a-url">
+    <div class="helper">Enter a valid URL.</div>
+  </div>
+  <div class="field">
+    <label for="i3">Disabled field</label>
+    <input id="i3" type="text" value="Locked" disabled>
+  </div>
+  <div class="field">
+    <label for="s1">Confidence filter</label>
+    <select id="s1"><option>All</option><option>High only</option><option>Medium +</option></select>
+  </div>
+</div>
+
+<h2>Checkbox &amp; Toggle</h2>
+<div class="row" style="align-items:center;">
+  <label class="checkbox"><input type="checkbox" checked> Merge into theme</label>
+  <label class="checkbox"><input type="checkbox"> Reviewed</label>
+  <label class="toggle"><input type="checkbox" checked><span class="track"></span></label>
+  <label class="toggle"><input type="checkbox"><span class="track"></span></label>
+</div>
+
+<h2>Card &amp; List item</h2>
+<div class="row">
+  <div class="card hoverable"><h3>Generic card</h3><p class="caption">Hover for shadow.sm</p></div>
+  <div class="card selected"><h3>Selected card</h3><p class="caption">2px accent border</p></div>
+  <div class="list">
+    <div class="list-item">Pricing confusion <span class="meta">12 customers</span></div>
+    <div class="list-item selected">Onboarding drop-off <span class="meta">8 customers</span></div>
+    <div class="list-item">Export limits <span class="meta">5 customers</span></div>
+  </div>
+</div>
+
+<h2>Nav bar &amp; Stepper</h2>
+<nav class="navbar" aria-label="Primary">
+  <span class="wordmark">Discovery</span>
+  <ul class="stepper">
+    <li class="complete" tabindex="0">✓ Synthesis</li>
+    <li class="current" aria-current="step">Opportunities</li>
+    <li class="upcoming">Spec</li>
+  </ul>
+</nav>
+
+<h2>Modal</h2>
+<div class="modal-demo"><div class="scrim"><div class="modal" role="dialog" aria-modal="true">
+  <h3>Reject theme?</h3>
+  <p class="caption">This removes "Pricing confusion" from synthesis. Evidence stays available.</p>
+  <div class="foot"><button class="btn btn-ghost sm">Cancel</button><button class="btn btn-danger sm">Reject</button></div>
+</div></div></div>
+
+<h2>Empty state</h2>
+<div class="empty"><div class="icon" aria-hidden="true"></div><h3>No themes yet</h3><p class="caption">Upload files or try the sample dataset to begin.</p></div>
+
+<h2>Toast</h2>
+<div class="col">
+  <div class="toast success"><span class="dot"></span> Theme merged. <span class="action">Undo</span></div>
+  <div class="toast error"><span class="dot"></span> Upload failed — file too large.</div>
+  <div class="toast info"><span class="dot"></span> Spec draft saved.</div>
+</div>
+
+<h2>Upload dropzone</h2>
+<div class="row">
+  <div class="dropzone">Drag files or click to browse</div>
+  <div class="dropzone drag">Drop to upload</div>
+  <div class="dropzone filled">
+    <div class="file-row">📄 interview-notes.docx · 212 KB</div>
+    <div class="file-row">📄 usage-export.csv · 1.1 MB</div>
+  </div>
+  <div class="dropzone error">Only .txt, .docx, .csv supported</div>
+</div>
+
+<h2>Theme card, Quote block &amp; Confidence badge</h2>
+<div class="row">
+  <div class="card" style="width:320px;">
+    <div class="row" style="justify-content:space-between; align-items:center;">
+      <h3>Pricing confusion</h3>
+      <span class="badge high">High · 8 sources</span>
+    </div>
+    <p class="caption">12 customers · usage −34% after week 2</p>
+    <div class="quote">"I genuinely don't know what tier I'm on."<div class="attribution">— Support ticket #482</div></div>
+    <div class="row" style="margin-top:var(--space-3);">
+      <button class="btn btn-ghost sm">Merge</button>
+      <button class="btn btn-ghost sm">Rename</button>
+      <button class="btn btn-ghost sm">Reject</button>
+    </div>
+  </div>
+  <div class="col">
+    <span class="badge high">High · 8 sources</span>
+    <span class="badge medium">Medium · 3 sources</span>
+    <span class="badge low">Low · 1 source</span>
+  </div>
+</div>
+
+<h2>Opportunity row &amp; Evidence chip</h2>
+<div class="opp-row">
+  <span class="opp-rank">1</span>
+  <div style="flex:1;">
+    <h3 style="margin-bottom:2px;">Clarify pricing tiers in-app</h3>
+    <p class="caption">Reduces support load and mid-funnel drop-off tied to plan confusion.</p>
+  </div>
+  <span class="badge high">High</span>
+  <button class="chip">6 quotes, 2 metrics</button>
+  <button class="btn btn-primary sm">Build spec</button>
+</div>
+
+<h2>Task checklist item &amp; Tag</h2>
+<div class="list" style="width:420px;">
+  <div class="list-item"><input type="checkbox"> Add plan-tier tooltip to billing page <button class="chip">source</button></div>
+  <div class="list-item"><input type="checkbox" checked> Surface current tier in nav <button class="chip">source</button></div>
+</div>
+<div class="row" style="margin-top:var(--space-3);">
+  <span class="tag">pricing</span><span class="tag">onboarding</span><span class="tag">billing</span>
+</div>
+
+<script>
+  const swatches = [
+    ["bg", "--color-bg"], ["surface", "--color-surface"],
+    ["border.default", "--color-border-default"], ["border.interactive", "--color-border-interactive"],
+    ["text.primary", "--color-text-primary"], ["text.secondary", "--color-text-secondary"],
+    ["accent.primary", "--color-accent-primary"], ["accent.text", "--color-accent-text"], ["accent.secondary", "--color-accent-secondary"],
+    ["danger", "--color-danger"], ["danger.fill", "--color-danger-fill"], ["input.bg", "--color-input-bg"], ["selected.bg", "--color-selected-bg"], ["confidence.high", "--color-confidence-high-text"],
+    ["confidence.medium", "--color-confidence-medium-text"]
+  ];
+  const row = document.getElementById("swatchRow");
+  swatches.forEach(([label, varName]) => {
+    const wrap = document.createElement("div");
+    wrap.className = "swatch";
+    wrap.innerHTML = `<div class="swatch-fill" style="background:var(${varName})"></div><div class="swatch-label">${label}</div>`;
+    row.appendChild(wrap);
+  });
+
+  const toggle = document.getElementById("themeToggle");
+  toggle.addEventListener("click", () => {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "light" : "dark");
+    toggle.setAttribute("aria-pressed", String(!isDark));
+    toggle.textContent = isDark ? "🌙 Toggle dark mode" : "☀️ Toggle light mode";
+  });
+</script>
+</body>
+</html>

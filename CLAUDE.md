@@ -1,6 +1,6 @@
 # PM Copilot
 
-Front-end prototype of the AI Product Discovery Tool. The product brief is `../brief.md`; the design system is `../design-system.md` (live reference: `../design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
+Front-end prototype of the AI Product Discovery Tool. The product brief is `../brief.md`; the design system is `design-system.md` (live reference: `design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
 
 Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accounts, no real AI: every output is mock data in `src/data/`. State is kept in localStorage only (brief non-goal: no persistence beyond the browser).
 
@@ -30,7 +30,7 @@ Vercel project `appappapp/pm-copilot` deploys every push to `main` to production
 
 ## Tokens added or changed vs. the design system
 
-These are now part of the design system (v2.1, see the changelog in `../design-system.md`); keep `tokens.css`, `design-system.md` and `design-system.html` in sync when tokens change:
+These are now part of the design system (v2.1, see the changelog in `design-system.md`); keep `tokens.css`, `design-system.md` and `design-system.html` in sync when tokens change:
 
 - `--color-input-bg` — white inputs in light mode, as in the mockups (the design system used `--color-surface`).
 - `--color-selected-bg` — active nav item / selected row tint (was an inline `color-mix`).
