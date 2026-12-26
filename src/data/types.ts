@@ -14,6 +14,14 @@ export interface Lead {
 export interface Evidence {
   quote: string;
   attribution: string;
+  /** When it was said, e.g. "Aug 14, 2026". */
+  date?: string;
+}
+
+export interface MetricEvidence {
+  text: string;
+  source: string;
+  measuredAt: string;
 }
 
 export interface Theme {
@@ -35,8 +43,8 @@ export interface Opportunity {
   reason: string;
   confidence: Confidence;
   confidenceLabel: string;
-  evidenceLabel: string;
-  evidence: Evidence & { metric: string | null };
+  quotes: Required<Evidence>[];
+  metrics: MetricEvidence[];
 }
 
 export type StepState = 'complete' | 'current' | 'upcoming';

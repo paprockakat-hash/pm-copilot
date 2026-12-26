@@ -87,13 +87,15 @@ interface SidePanelProps {
   closeLabel: string;
   /** Shown under the title, e.g. a confidence badge. */
   meta?: ReactNode;
+  /** `sm` is the narrower drawer with a smaller title (evidence panel). */
+  size?: 'md' | 'sm';
   children: ReactNode;
 }
 
-export function SidePanel({ open, onClose, title, closeLabel, meta, children }: SidePanelProps) {
+export function SidePanel({ open, onClose, title, closeLabel, meta, size = 'md', children }: SidePanelProps) {
   const titleId = 'side-panel-title';
   return (
-    <BaseDialog open={open} onClose={onClose} labelledBy={titleId} className="side-panel">
+    <BaseDialog open={open} onClose={onClose} labelledBy={titleId} className={`side-panel side-panel--${size}`}>
       <div className="side-panel__inner">
         <div className="side-panel__head">
           <div>

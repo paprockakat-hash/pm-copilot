@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
-import { Modal, SidePanel } from '../../components/Dialog';
+import { Modal, PanelSubhead, SidePanel } from '../../components/Dialog';
 import { Field } from '../../components/Field';
+import { Metric } from '../../components/Metric';
 import { OpportunityRow } from '../../components/OpportunityRow';
 import { PageHeader } from '../../components/PageHeader';
 import { Quote } from '../../components/Quote';
@@ -13,11 +14,11 @@ import { OPPORTUNITIES, WORKFLOW } from '../../data/sample';
 import type { Opportunity } from '../../data/types';
 import { useLeads } from '../../lib/leads';
 import { usePersistentState } from '../../lib/storage';
-import './LeadWorkspace.css';
 
 /** The spec draft starts from the opportunity's ranking reason and its evidence. */
 export function specDraft(o: Opportunity): string {
-  const { quote, attribution, metric } = o.evidence;
+  const [{ quote, attribution }] = o.quotes;
+  const metric = o.metrics[0]?.text;
   return `${o.reason} Evidence: "${quote}" — ${attribution}${metric ? `. ${metric}` : ''}`;
 }
 
@@ -84,12 +85,18 @@ export function LeadWorkspace() {
         </ul>
       </section>
 
-      <SidePanel open={evidenceFor !== null} onClose={() => setEvidenceFor(null)} title="Evidence" closeLabel="Close evidence panel">
+      <SidePanel open={evidenceFor !== null} onClose={() => setEvidenceFor(null)} title="Evidence" closeLabel="Close evidence panel" size="sm">
         {evidenceFor && (
           <>
-            <p className="caption lead-workspace__for">For: {evidenceFor.title}</p>
-            <Quote quote={evidenceFor.evidence.quote} attribution={evidenceFor.evidence.attribution} />
-            {evidenceFor.evidence.metric && <p className="lead-workspace__metric">{evidenceFor.evidence.metric}</p>}
+            <p className="caption">For: {evidenceFor.title}</p>
+            <PanelSubhead>Quotes</PanelSubhead>
+            {evidenceFor.quotes.map((q) => <Quote key={q.quote} {...q} />)}
+            {evidenceFor.metrics.length > 0 && (
+              <>
+                <PanelSubhead>Metrics</PanelSubhead>
+                {evidenceFor.metrics.map((m) => <Metric key={m.text} {...m} />)}
+              </>
+            )}
           </>
         )}
       </SidePanel>
