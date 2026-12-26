@@ -8,6 +8,7 @@ import { Field } from '../components/Field';
 import { Menu } from '../components/Menu';
 import { OpportunityRow } from '../components/OpportunityRow';
 import { PageHeader } from '../components/PageHeader';
+import { Metric } from '../components/Metric';
 import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
 import { Stat, StatGrid } from '../components/Stat';
@@ -67,6 +68,11 @@ export function Gallery() {
 
       <Specimen name="Quote">
         <Quote {...THEMES[0].quote} />
+        <Quote {...OPPORTUNITIES[0].quotes[0]} />
+      </Specimen>
+
+      <Specimen name="Metric">
+        <Metric {...OPPORTUNITIES[0].metrics[0]} />
       </Specimen>
 
       <Specimen name="Field">

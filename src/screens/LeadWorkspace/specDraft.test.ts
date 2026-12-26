@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { OPPORTUNITIES } from '../../data/sample';
+import { evidenceLabel } from '../../lib/evidence';
 import { specDraft } from './LeadWorkspace';
 
 describe('specDraft', () => {
@@ -11,5 +12,11 @@ describe('specDraft', () => {
 
   it('leaves the metric out when there is none', () => {
     expect(specDraft(OPPORTUNITIES[2])).toMatch(/— Sales call notes$/);
+  });
+});
+
+describe('evidenceLabel', () => {
+  it('counts quotes and metrics, and drops metrics when there are none', () => {
+    expect(OPPORTUNITIES.map(evidenceLabel)).toEqual(['6 quotes, 2 metrics', '4 quotes, 1 metric', '2 quotes']);
   });
 });

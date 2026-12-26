@@ -62,20 +62,43 @@ export const OPPORTUNITIES: Opportunity[] = [
   {
     id: 'opp-pricing', rank: 1, title: 'Clarify pricing tiers in-app',
     reason: 'Reduces support load and mid-funnel drop-off tied to plan confusion.',
-    confidence: 'high', confidenceLabel: 'High', evidenceLabel: '6 quotes, 2 metrics',
-    evidence: { quote: "I genuinely don't know what tier I'm on.", attribution: 'Support ticket #482', metric: 'Usage −34% in the two weeks after signup, across 12 accounts.' },
+    confidence: 'high', confidenceLabel: 'High',
+    quotes: [
+      { quote: "I genuinely don't know what tier I'm on.", attribution: 'Support ticket #482', date: 'Aug 14, 2026' },
+      { quote: "Can you tell me what's actually included in my plan? I keep hitting limits I didn't expect.", attribution: 'Support ticket #510', date: 'Aug 22, 2026' },
+      { quote: 'We almost churned last quarter because we thought we were on the wrong plan.', attribution: 'Sales call notes, Northwind Co', date: 'Sep 3, 2026' },
+      { quote: 'The pricing page says one thing, the invoice says another.', attribution: 'Support ticket #531', date: 'Sep 10, 2026' },
+      { quote: 'Can someone just tell me in plain terms what happens if I go over?', attribution: 'Interview, Lund Studio', date: 'Sep 17, 2026' },
+      { quote: 'Our finance team keeps asking why the bill changes month to month.', attribution: 'Sales call notes, Renewal — Delta Inc', date: 'Sep 25, 2026' },
+    ],
+    metrics: [
+      { text: 'Usage −34% in the two weeks after signup, across 12 accounts.', source: 'Product analytics', measuredAt: 'Aug 1–14, 2026' },
+      { text: 'Pricing-related tickets account for 18% of all support volume this quarter.', source: 'Support ticket tagging', measuredAt: 'Q3 2026' },
+    ],
   },
   {
     id: 'opp-onboarding', rank: 2, title: 'Streamline onboarding checklist',
     reason: 'Cuts the first-integration stall reported across interviews.',
-    confidence: 'medium', confidenceLabel: 'Medium', evidenceLabel: '4 quotes, 1 metric',
-    evidence: { quote: 'We got lost somewhere between signup and actually connecting our data.', attribution: 'Interview, Acme Corp', metric: '41% of new accounts stall before their first integration.' },
+    confidence: 'medium', confidenceLabel: 'Medium',
+    quotes: [
+      { quote: 'We got lost somewhere between signup and actually connecting our data.', attribution: 'Interview, Acme Corp', date: 'Aug 5, 2026' },
+      { quote: "The setup docs reference a step that isn't in the actual product anymore.", attribution: 'Support ticket #398', date: 'Aug 19, 2026' },
+      { quote: "It took us two weeks to get our first integration working — should've been a day.", attribution: 'Interview, Lund Studio', date: 'Sep 2, 2026' },
+      { quote: 'I had to ask in the community forum just to find the right API key field.', attribution: 'Support ticket #412', date: 'Sep 16, 2026' },
+    ],
+    metrics: [
+      { text: '41% of new accounts stall before their first integration.', source: 'Product analytics', measuredAt: 'Q3 2026' },
+    ],
   },
   {
     id: 'opp-export', rank: 3, title: 'Raise default export limits',
     reason: 'Recurring friction at renewal time for larger accounts.',
-    confidence: 'low', confidenceLabel: 'Low', evidenceLabel: '2 quotes',
-    evidence: { quote: 'We hit the row cap every month and have to split the export.', attribution: 'Sales call notes', metric: null },
+    confidence: 'low', confidenceLabel: 'Low',
+    quotes: [
+      { quote: 'We hit the row cap every month and have to split the export.', attribution: 'Sales call notes', date: 'Sep 8, 2026' },
+      { quote: "It's a workaround we've just built into our process at this point, but it shouldn't be necessary.", attribution: 'Sales call notes, Renewal — Delta Inc', date: 'Sep 29, 2026' },
+    ],
+    metrics: [],
   },
 ];
 

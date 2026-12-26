@@ -54,10 +54,11 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `StatGrid` / `Stat` | "At a glance" number tiles |
 | `Badge` | Confidence badge: high, medium, low |
 | `Chip` | Text button for evidence links ("6 quotes, 2 metrics") |
-| `Quote` | Customer quote in serif italic with attribution |
+| `Quote` | Customer quote in serif italic with attribution and optional date |
+| `Metric` | A measured number with its source and period |
 | `Field` | Label + text input or textarea |
 | `Modal` | Centered dialog with title, body and footer actions |
-| `SidePanel` | Right-hand drawer dialog (theme details, evidence) |
+| `SidePanel` | Right-hand drawer dialog (theme details; `size="sm"` for evidence) |
 | `Tabs` | Underlined tab list with arrow-key navigation |
 | `Menu` | Kebab (⋮) button with a dropdown of actions |
 | `EmptyState` | Icon, title, message and an action |
