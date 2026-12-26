@@ -23,13 +23,16 @@
   --color-border-interactive: var(--p-neutral-500);
   --color-text-primary: var(--p-neutral-900);
   --color-text-secondary: var(--p-neutral-600);
+  --color-text-secondary-hover: var(--p-neutral-900);
   --color-text-disabled: var(--p-neutral-500);
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-600);
   --color-accent-primary-hover: var(--p-indigo-700);
   /* Accent used as TEXT (links, ghost buttons, selected tab/nav). Same as the fill in light mode. */
   --color-accent-text: var(--p-indigo-600);
+  --color-accent-text-hover: var(--p-indigo-800);
   --color-accent-secondary: var(--p-teal-700);
+  --color-accent-secondary-hover: var(--p-teal-900);
   --color-danger: var(--p-danger-700);
   --color-danger-bg: var(--p-danger-50);
   --color-danger-fill: var(--p-danger-700);
@@ -62,6 +65,7 @@
   --color-border-interactive: var(--p-indigo-borderInteractive-dark);
   --color-text-primary: var(--p-neutral-50);
   --color-text-secondary: var(--p-neutral-300);
+  --color-text-secondary-hover: var(--p-neutral-400);
   --color-text-disabled: var(--p-neutral-500);
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-500);
@@ -69,7 +73,9 @@
   --color-accent-primary-hover: var(--p-indigo-600);
   /* indigo-500 text on dark surfaces is 2.6–3.5:1; indigo-300 is 5.7–7.5:1. */
   --color-accent-text: var(--p-indigo-300);
+  --color-accent-text-hover: color-mix(in srgb, var(--p-indigo-300), var(--p-indigo-400));
   --color-accent-secondary: var(--p-teal-300);
+  --color-accent-secondary-hover: var(--p-teal-400);
   --color-danger: var(--p-danger-300dark);
   --color-danger-bg: #2e1512;
   /* --color-danger (#ff8a7a) is a text colour; white on it is 2.3:1. Fills use danger-500 (4.7:1). */

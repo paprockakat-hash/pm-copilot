@@ -86,6 +86,8 @@ Semantic tokens are what components reference. Name stays fixed across modes; va
 | `color.confidence.low.bg` | `--color-confidence-low-bg` | `neutral.100` `#eeeef5` | `indigo.900` `#1a1e47` |
 | `color.focusRing` | `--color-focus-ring` | `indigo.600` `#4147b3` | `teal.300` `#5cc9b3` |
 
+**Links.** Text links and link-styled controls (evidence chip, breadcrumb, inline links) are **always underlined**, so they never rely on colour alone (WCAG 1.4.1). On hover they darken and keep the underline. Navigation items, buttons and whole-card links are not covered. Hover colours, light / dark: `color.accent.secondary.hover` `teal.900` / `teal.400` · `color.text.secondary.hover` `neutral.900` / `neutral.400` · `color.accent.text.hover` `indigo.800` / mix of `indigo.300` and `indigo.400`. All stay at 4.5:1 or better on `bg` and `surface`.
+
 **Fill vs. text.** `color.accent.primary` and `color.danger.fill` are fills (buttons, toggles, borders, progress); text on them is `color.text.onAccent`. When the accent or danger colour is itself the text — ghost buttons, links, selected tab/nav item, current step, error messages — use `color.accent.text` or `color.danger`. In light mode each pair is the same colour; in dark mode they split, because a colour that carries white text well is too dark to read as text on the dark surfaces.
 
 **Gradient.** `gradient.empty` (`--gradient-empty`): `linear-gradient(135deg, indigo.600, teal.700)` — the empty-state icon. Decorative only.
@@ -239,7 +241,7 @@ Serif italic text, `color.border.default` left border accent, caption-style attr
 
 ### Evidence chip + evidence panel
 
-**Evidence chip:** small inline button, `color.accent.secondary` text, underline on hover, format "3 sources." The differentiator — appears next to every synthesized claim, every opportunity, every spec requirement.
+**Evidence chip:** small inline button, `color.accent.secondary` text, always underlined, darkens to `color.accent.secondary.hover` on hover, format "3 sources." The differentiator — appears next to every synthesized claim, every opportunity, every spec requirement.
 **Evidence panel:** right-side slide-over listing quotes/metrics behind the clicked claim, with a close control.
 **States:** closed · open · loading · focus (2px ring on the chip)
 **Accessibility:** chip is a `<button>`; panel is `role="dialog" aria-modal="true"`, focus trapped inside while open, `Esc` closes and returns focus to the chip that opened it.

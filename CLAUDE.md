@@ -25,8 +25,9 @@ Vercel project `appappapp/pm-copilot` deploys every push to `main` to production
 3. **One CSS file per component**, beside it (`Button.tsx` + `Button.css`). Class names start with the component's name (`.button`, `.button--primary`). Screens may have their own `Screen.css` for layout only.
 4. **Accessible by default.** Use real `<button>`, `<a>`, `<label>` + `<input>`. Icon-only buttons get `aria-label`. Modals and side panels use the `Modal`/`SidePanel` components (native `<dialog>`: focus trap, Escape and focus return come for free). Keep a visible focus ring (`--color-focus-ring`). Text contrast 4.5:1 (design-system.md lists the verified pairs).
 5. **Layout targets:** desktop first, works down to tablet (768px). Below that, nothing may overflow or overlap, but there is no dedicated phone layout (brief non-goal).
-6. **Copy** comes from the mockups and `src/data/`. Don't invent stats.
-7. **Commits:** small, one working step each, clear message, `npm run check` passing.
+6. **Links** (evidence chip, breadcrumb, inline text links) are always underlined and darken on hover with the matching `--color-*-hover` token. Never underline-on-hover only.
+7. **Copy** comes from the mockups and `src/data/`. Don't invent stats.
+8. **Commits:** small, one working step each, clear message, `npm run check` passing.
 
 ## Tokens added or changed vs. the design system
 

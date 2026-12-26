@@ -23,5 +23,7 @@
   font-size: 13px;
   color: var(--color-accent-secondary);
   cursor: pointer;
+  text-decoration: underline; /* always: links must not rely on colour alone */
+  text-underline-offset: 2px;
 }
-.chip:hover { text-decoration: underline; }
+.chip:hover { color: var(--color-accent-secondary-hover); }
