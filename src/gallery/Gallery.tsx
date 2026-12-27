@@ -9,13 +9,13 @@ import { Menu } from '../components/Menu';
 import { OpportunityRow } from '../components/OpportunityRow';
 import { PageHeader } from '../components/PageHeader';
 import { Metric } from '../components/Metric';
+import { MetricCard } from '../components/MetricCard';
 import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
 import { Stat, StatGrid } from '../components/Stat';
 import { Tabs } from '../components/Tabs';
 import { ThemeCard } from '../components/ThemeCard';
-import { WorkflowSteps } from '../components/WorkflowSteps';
-import { DEFAULT_SOURCES, OPPORTUNITIES, QUARTERS, THEMES, WORKFLOW } from '../data/sample';
+import { DEFAULT_SOURCES, OPPORTUNITIES, QUARTERS, THEMES } from '../data/sample';
 import './Gallery.css';
 
 function Specimen({ name, children }: { name: string; children: ReactNode }) {
@@ -119,8 +119,15 @@ export function Gallery() {
         />
       </Specimen>
 
-      <Specimen name="WorkflowSteps">
-        <WorkflowSteps steps={WORKFLOW} caption="Discovery runs in a cycle — there's a tool for each stage, but context gets lost at the handoffs between them." />
+      <Specimen name="Tabs with status">
+        <Tabs items={[{ id: 'decide', label: 'Decide what matters', status: 'In progress' }, { id: 'spec', label: 'Write the spec', status: 'Up next' }]} selected="decide" onSelect={() => {}} label="Workflow steps" panelId="gallery-steps" />
+        <div id="gallery-steps" role="tabpanel" />
+      </Specimen>
+
+      <Specimen name="MetricCard and MetricChart">
+        <ul className="metric-card-list">
+          {OPPORTUNITIES.flatMap((o) => o.metrics.flatMap((m) => (m.chart ? [<MetricCard key={m.text} {...m} chart={m.chart} opportunity={o.title} />] : [])))}
+        </ul>
       </Specimen>
 
       <Specimen name="ThemeCard">

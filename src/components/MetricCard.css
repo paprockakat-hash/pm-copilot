@@ -1,0 +1,12 @@
+.metric-card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.metric-card__text { font-size: 16px; font-weight: 600; line-height: 1.4; }
+/* margin-bottom: auto lines the charts up when one headline is longer. */
+.metric-card__measure { margin: var(--space-1) 0 auto; padding-bottom: var(--space-3); font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }
+.metric-card__meta { margin-top: var(--space-2); font-size: 12px; line-height: 1.4; color: var(--color-text-secondary); }

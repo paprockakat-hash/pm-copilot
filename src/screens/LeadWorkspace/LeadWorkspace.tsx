@@ -5,21 +5,25 @@ import { Button } from '../../components/Button';
 import { Modal, PanelSubhead, SidePanel } from '../../components/Dialog';
 import { Field } from '../../components/Field';
 import { Metric } from '../../components/Metric';
+import { MetricCard } from '../../components/MetricCard';
 import { OpportunityRow } from '../../components/OpportunityRow';
 import { PageHeader } from '../../components/PageHeader';
 import { Quote } from '../../components/Quote';
-import { Stat, StatGrid } from '../../components/Stat';
-import { WorkflowSteps } from '../../components/WorkflowSteps';
-import { OPPORTUNITIES, WORKFLOW } from '../../data/sample';
+import { Tabs, tabId } from '../../components/Tabs';
+import { OPPORTUNITIES } from '../../data/sample';
 import type { Opportunity } from '../../data/types';
 import { useLeads } from '../../lib/leads';
 import { usePersistentState } from '../../lib/storage';
+import { leadSummary, STEPS, stepsWithStatus } from './content';
+import './LeadWorkspace.css';
+
+const STEP_PANEL_ID = 'step-panel';
 
 /** The spec draft starts from the opportunity's ranking reason and its evidence. */
 export function specDraft(o: Opportunity): string {
   const [{ quote, attribution }] = o.quotes;
   const metric = o.metrics[0]?.text;
-  return `${o.reason} Evidence: "${quote}" — ${attribution}${metric ? `. ${metric}` : ''}`;
+  return `${o.reason} Evidence: "${quote}" (${attribution})${metric ? `. ${metric}` : ''}`;
 }
 
 export function LeadWorkspace() {
@@ -31,6 +35,7 @@ export function LeadWorkspace() {
   const [specFor, setSpecFor] = useState<Opportunity | null>(null);
   const [specTitle, setSpecTitle] = useState('');
   const [specProblem, setSpecProblem] = useState('');
+  const [step, setStep] = useState<string>(STEPS[0].id);
 
   if (!lead) return <Navigate to="/" replace />;
 
@@ -45,45 +50,68 @@ export function LeadWorkspace() {
     setSpecFor(null);
   };
 
+  const productMetrics = OPPORTUNITIES.flatMap((o) =>
+    o.metrics.flatMap((m) => (m.chart ? [{ ...m, chart: m.chart, opportunity: o.title }] : [])),
+  );
+  const [summary, nextStep] = leadSummary(OPPORTUNITIES);
+
   return (
     <AppShell active="leads">
       <PageHeader
         title={lead.name}
-        subtitle="Rank opportunities from this lead's evidence and move it toward a spec."
+        subtitle="Where this lead stands, the evidence behind it, and what to spec first."
         parent={{ label: 'Leads', to: '/' }}
         actions={<Button variant="secondary">Add evidence</Button>}
       />
 
       <section className="section" aria-labelledby="progress-title">
         <h2 className="h2" id="progress-title">Progress</h2>
-        <WorkflowSteps
-          steps={WORKFLOW}
-          caption="Discovery runs in a cycle — there's a tool for each stage, but context gets lost at the handoffs between them."
+        <Tabs
+          items={stepsWithStatus(specIds.length)}
+          selected={step}
+          onSelect={setStep}
+          label="Workflow steps"
+          panelId={STEP_PANEL_ID}
         />
       </section>
 
-      <section className="section" aria-labelledby="glance-title">
-        <h2 className="h2" id="glance-title">At a glance</h2>
-        <StatGrid columns={2}>
-          <Stat value={OPPORTUNITIES.length} label="Opportunities ranked" />
-          <Stat value={23} label="Evidence items" />
-        </StatGrid>
-      </section>
+      {/* Everything below the tabs belongs to the selected step. Only the first one is designed so far. */}
+      <div id={STEP_PANEL_ID} role="tabpanel" aria-labelledby={tabId(step)}>
+        {step !== STEPS[0].id ? (
+          <p className="lead-workspace__soon">Coming soon</p>
+        ) : (
+          <>
+            <section className="section" aria-labelledby="metrics-title">
+              <h2 className="h2 lead-workspace__metrics-title" id="metrics-title">Product metrics</h2>
+              <p className="caption lead-workspace__synced">Synced from Amplitude</p>
+              <ul className="metric-card-list" aria-label="Connected product metrics">
+                {productMetrics.map((m) => <MetricCard key={m.text} {...m} />)}
+              </ul>
+            </section>
 
-      <section className="section" aria-labelledby="ranked-title">
-        <h2 className="h2" id="ranked-title">Ranked opportunities</h2>
-        <ul className="opportunity-list" aria-labelledby="ranked-title">
-          {OPPORTUNITIES.map((o) => (
-            <OpportunityRow
-              key={o.id}
-              opportunity={o}
-              specCreated={specIds.includes(o.id)}
-              onShowEvidence={() => setEvidenceFor(o)}
-              onBuildSpec={() => openSpec(o)}
-            />
-          ))}
-        </ul>
-      </section>
+            <section className="section" aria-labelledby="ranked-title">
+              <h2 className="h2" id="ranked-title">Ranked opportunities</h2>
+              <ul className="opportunity-list" aria-labelledby="ranked-title">
+                {OPPORTUNITIES.map((o) => (
+                  <OpportunityRow
+                    key={o.id}
+                    opportunity={o}
+                    specCreated={specIds.includes(o.id)}
+                    onShowEvidence={() => setEvidenceFor(o)}
+                    onBuildSpec={() => openSpec(o)}
+                  />
+                ))}
+              </ul>
+            </section>
+
+            <section className="section lead-workspace__summary" aria-labelledby="summary-title">
+              <h2 className="h2" id="summary-title">Summary</h2>
+              <p>{summary}</p>
+              <p>{nextStep}</p>
+            </section>
+          </>
+        )}
+      </div>
 
       <SidePanel open={evidenceFor !== null} onClose={() => setEvidenceFor(null)} title="Evidence" closeLabel="Close evidence panel" size="sm">
         {evidenceFor && (
@@ -105,7 +133,7 @@ export function LeadWorkspace() {
         open={specFor !== null}
         onClose={() => setSpecFor(null)}
         title="Build spec"
-        description="Starts from this opportunity's ranking reason and evidence — edit before creating."
+        description="Starts from this opportunity's ranking reason and evidence. Edit before creating."
         width="lg"
         onSubmit={createSpec}
         footer={
