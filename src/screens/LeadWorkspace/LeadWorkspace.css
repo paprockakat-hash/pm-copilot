@@ -1,0 +1,11 @@
+.lead-workspace__soon {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+}
+.h2.lead-workspace__metrics-title { margin-bottom: var(--space-1); }
+.lead-workspace__synced { margin-bottom: var(--space-3); }
+.lead-workspace__summary p { max-width: 800px; }
+.lead-workspace__summary p + p { margin-top: var(--space-3); }

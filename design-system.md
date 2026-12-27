@@ -88,6 +88,8 @@ Semantic tokens are what components reference. Name stays fixed across modes; va
 
 **Links.** Text links and link-styled controls (evidence chip, breadcrumb, inline links) are **always underlined**, so they never rely on colour alone (WCAG 1.4.1). On hover they darken and keep the underline. Navigation items, buttons and whole-card links are not covered. Hover colours, light / dark: `color.accent.secondary.hover` `teal.900` / `teal.400` · `color.text.secondary.hover` `neutral.900` / `neutral.400` · `color.accent.text.hover` `indigo.800` / mix of `indigo.300` and `indigo.400`. All stay at 4.5:1 or better on `bg` and `surface`.
 
+**Charts.** Series and the highlighted bar use `color.accent.text`; other bars `color.border.interactive`; gridlines `color.border.default`. Tooltips use `color.tooltip.bg` / `color.tooltip.text` (`neutral.900` / `neutral.0` light, `neutral.50` / `neutral.900` dark). Every chart has a text description, and values shown on hover are also reachable by keyboard.
+
 **Fill vs. text.** `color.accent.primary` and `color.danger.fill` are fills (buttons, toggles, borders, progress); text on them is `color.text.onAccent`. When the accent or danger colour is itself the text — ghost buttons, links, selected tab/nav item, current step, error messages — use `color.accent.text` or `color.danger`. In light mode each pair is the same colour; in dark mode they split, because a colour that carries white text well is too dark to read as text on the dark surfaces.
 
 **Gradient.** `gradient.empty` (`--gradient-empty`): `linear-gradient(135deg, indigo.600, teal.700)` — the empty-state icon. Decorative only.

@@ -39,7 +39,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `--color-danger-fill` — fill for danger buttons. `--color-danger` is a text colour; white on it is 2.3:1 in dark mode.
 - `--color-accent-text` — accent as a text colour (ghost buttons, links, selected tab and nav, current step). Light: indigo-600 like the fill; dark: indigo-300, because indigo-500 text on dark surfaces is 2.6–3.5:1. Use `--color-accent-primary` only for fills and borders.
 - Dark `--color-accent-primary-hover` is indigo-600 (was indigo-400: white text on it is 3.6:1).
-- Upcoming workflow steps use `--color-text-secondary` (mockup used `--color-text-disabled`: 3.4:1 on the page background).
+- `--color-tooltip-bg` / `--color-tooltip-text` — chart tooltip.
 
 ## Components (`src/components/`)
 
@@ -59,10 +59,10 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `Field` | Label + text input or textarea |
 | `Modal` | Centered dialog with title, body and footer actions |
 | `SidePanel` | Right-hand drawer dialog (theme details; `size="sm"` for evidence) |
-| `Tabs` | Underlined tab list with arrow-key navigation |
+| `Tabs` | Underlined tab list with arrow-key navigation; optional status line per tab |
 | `Menu` | Kebab (⋮) button with a dropdown of actions |
 | `EmptyState` | Icon, title, message and an action |
-| `WorkflowSteps` | The discovery cycle progress row |
+| `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
 | `SourceRow` | Connector row with avatar, status and connect action |

@@ -4,6 +4,8 @@ import './Tabs.css';
 export interface TabItem {
   id: string;
   label: string;
+  /** Small second line under the label, e.g. "In progress". */
+  status?: string;
 }
 
 interface TabsProps {
@@ -36,7 +38,7 @@ export function Tabs({ items, selected, onSelect, label, panelId }: TabsProps) {
   };
 
   return (
-    <div className="tabs" role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={`tabs${items.some((t) => t.status) ? ' tabs--with-status' : ''}`} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
       {items.map((t) => (
         <button
           key={t.id}
@@ -51,6 +53,7 @@ export function Tabs({ items, selected, onSelect, label, panelId }: TabsProps) {
           onClick={() => onSelect(t.id)}
         >
           {t.label}
+          {t.status && <span className="tabs__status">{t.status}</span>}
         </button>
       ))}
     </div>

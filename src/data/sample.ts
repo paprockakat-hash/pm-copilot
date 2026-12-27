@@ -1,6 +1,6 @@
 // Mock dataset (brief: no real AI — synthesis, rankings and specs are pre-written).
 // Copy matches the PM Copilot Design canvas.
-import type { Lead, Opportunity, Quarter, Source, Theme, WorkflowStep } from './types';
+import type { Lead, Opportunity, Quarter, Source, Theme } from './types';
 
 export const DEFAULT_LEADS: Lead[] = [
   { id: 'q3-churn', name: 'Q3 churn signals', editedLabel: 'Edited 2 hours ago', stage: 'Opportunities', creator: 'Alex Chen', createdLabel: 'Oct 28' },
@@ -72,7 +72,8 @@ export const OPPORTUNITIES: Opportunity[] = [
       { quote: 'Our finance team keeps asking why the bill changes month to month.', attribution: 'Sales call notes, Renewal — Delta Inc', date: 'Sep 25, 2026' },
     ],
     metrics: [
-      { text: 'Usage −34% in the two weeks after signup, across 12 accounts.', source: 'Product analytics', measuredAt: 'Aug 1–14, 2026' },
+      { text: 'Usage −34% in the two weeks after signup, across 12 accounts.', source: 'Product analytics', measuredAt: 'Aug 1–14, 2026',
+        chart: { type: 'line', measure: 'Daily usage per account, signup day = 100%', series: [100, 98, 97, 94, 92, 89, 86, 83, 81, 78, 75, 73, 70, 68, 66] } },
       { text: 'Pricing-related tickets account for 18% of all support volume this quarter.', source: 'Support ticket tagging', measuredAt: 'Q3 2026' },
     ],
   },
@@ -87,7 +88,8 @@ export const OPPORTUNITIES: Opportunity[] = [
       { quote: 'I had to ask in the community forum just to find the right API key field.', attribution: 'Support ticket #412', date: 'Sep 16, 2026' },
     ],
     metrics: [
-      { text: '41% of new accounts stall before their first integration.', source: 'Product analytics', measuredAt: 'Q3 2026' },
+      { text: '41% of new accounts stall before their first integration.', source: 'Product analytics', measuredAt: 'Q3 2026',
+        chart: { type: 'bar', measure: 'Share of new accounts reaching each setup step', steps: [{ label: 'Signed up', value: 100 }, { label: 'Created workspace', value: 91 }, { label: 'Started setup', value: 78 }, { label: 'First integration', value: 59 }] } },
     ],
   },
   {
@@ -100,16 +102,6 @@ export const OPPORTUNITIES: Opportunity[] = [
     ],
     metrics: [],
   },
-];
-
-export const WORKFLOW: WorkflowStep[] = [
-  { label: 'Collect feedback', state: 'complete' },
-  { label: 'Find patterns', state: 'complete' },
-  { label: 'Decide what matters', state: 'current' },
-  { label: 'Write the spec', state: 'upcoming' },
-  { label: 'Build', state: 'upcoming' },
-  { label: 'Measure', state: 'upcoming' },
-  { label: 'Feed back in', state: 'upcoming' },
 ];
 
 export const DEFAULT_SOURCES: Source[] = [

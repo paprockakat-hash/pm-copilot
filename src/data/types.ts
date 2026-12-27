@@ -22,7 +22,13 @@ export interface MetricEvidence {
   text: string;
   source: string;
   measuredAt: string;
+  /** Present for metrics the Lead workspace charts. */
+  chart?: MetricChartData;
 }
+
+export type MetricChartData =
+  | { type: 'line'; measure: string; /** Percent per day, signup day first. */ series: number[] }
+  | { type: 'bar'; measure: string; steps: { label: string; value: number }[] };
 
 export interface Theme {
   id: string;
@@ -45,13 +51,6 @@ export interface Opportunity {
   confidenceLabel: string;
   quotes: Required<Evidence>[];
   metrics: MetricEvidence[];
-}
-
-export type StepState = 'complete' | 'current' | 'upcoming';
-
-export interface WorkflowStep {
-  label: string;
-  state: StepState;
 }
 
 export interface Source {

@@ -45,7 +45,7 @@ export function Connections() {
       </ul>
 
       <p className="caption connections__note">
-        Discovery reads from connected sources the next time you run synthesis on a project — nothing syncs automatically in the background.
+        Discovery reads from connected sources the next time you run synthesis on a project. Nothing syncs automatically in the background.
       </p>
 
       <Modal
