@@ -36,8 +36,6 @@ export function LeadWorkspace() {
   const [specTitle, setSpecTitle] = useState('');
   const [specProblem, setSpecProblem] = useState('');
   const [step, setStep] = useState<string>(STEPS[0].id);
-  // The step areas aren't designed yet: nothing shows until a tab is chosen, then "Coming soon".
-  const [stepOpened, setStepOpened] = useState(false);
 
   if (!lead) return <Navigate to="/" replace />;
 
@@ -71,43 +69,49 @@ export function LeadWorkspace() {
         <Tabs
           items={stepsWithStatus(specIds.length)}
           selected={step}
-          onSelect={(id) => { setStep(id); setStepOpened(true); }}
+          onSelect={setStep}
           label="Workflow steps"
           panelId={STEP_PANEL_ID}
         />
-        <div id={STEP_PANEL_ID} role="tabpanel" aria-labelledby={tabId(step)}>
-          {stepOpened && <p className="lead-workspace__soon">Coming soon</p>}
-        </div>
       </section>
 
-      <section className="section" aria-labelledby="metrics-title">
-        <h2 className="h2 lead-workspace__metrics-title" id="metrics-title">Product metrics</h2>
-        <p className="caption lead-workspace__synced">Synced from Amplitude</p>
-        <ul className="metric-card-list" aria-label="Connected product metrics">
-          {productMetrics.map((m) => <MetricCard key={m.text} {...m} />)}
-        </ul>
-      </section>
+      {/* Everything below the tabs belongs to the selected step. Only the first one is designed so far. */}
+      <div id={STEP_PANEL_ID} role="tabpanel" aria-labelledby={tabId(step)}>
+        {step !== STEPS[0].id ? (
+          <p className="lead-workspace__soon">Coming soon</p>
+        ) : (
+          <>
+            <section className="section" aria-labelledby="metrics-title">
+              <h2 className="h2 lead-workspace__metrics-title" id="metrics-title">Product metrics</h2>
+              <p className="caption lead-workspace__synced">Synced from Amplitude</p>
+              <ul className="metric-card-list" aria-label="Connected product metrics">
+                {productMetrics.map((m) => <MetricCard key={m.text} {...m} />)}
+              </ul>
+            </section>
 
-      <section className="section" aria-labelledby="ranked-title">
-        <h2 className="h2" id="ranked-title">Ranked opportunities</h2>
-        <ul className="opportunity-list" aria-labelledby="ranked-title">
-          {OPPORTUNITIES.map((o) => (
-            <OpportunityRow
-              key={o.id}
-              opportunity={o}
-              specCreated={specIds.includes(o.id)}
-              onShowEvidence={() => setEvidenceFor(o)}
-              onBuildSpec={() => openSpec(o)}
-            />
-          ))}
-        </ul>
-      </section>
+            <section className="section" aria-labelledby="ranked-title">
+              <h2 className="h2" id="ranked-title">Ranked opportunities</h2>
+              <ul className="opportunity-list" aria-labelledby="ranked-title">
+                {OPPORTUNITIES.map((o) => (
+                  <OpportunityRow
+                    key={o.id}
+                    opportunity={o}
+                    specCreated={specIds.includes(o.id)}
+                    onShowEvidence={() => setEvidenceFor(o)}
+                    onBuildSpec={() => openSpec(o)}
+                  />
+                ))}
+              </ul>
+            </section>
 
-      <section className="section lead-workspace__summary" aria-labelledby="summary-title">
-        <h2 className="h2" id="summary-title">Summary</h2>
-        <p>{summary}</p>
-        <p>{nextStep}</p>
-      </section>
+            <section className="section lead-workspace__summary" aria-labelledby="summary-title">
+              <h2 className="h2" id="summary-title">Summary</h2>
+              <p>{summary}</p>
+              <p>{nextStep}</p>
+            </section>
+          </>
+        )}
+      </div>
 
       <SidePanel open={evidenceFor !== null} onClose={() => setEvidenceFor(null)} title="Evidence" closeLabel="Close evidence panel" size="sm">
         {evidenceFor && (
