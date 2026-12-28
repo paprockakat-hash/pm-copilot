@@ -7,35 +7,24 @@ import { Field } from '../../components/Field';
 import { Menu } from '../../components/Menu';
 import { PageHeader } from '../../components/PageHeader';
 import type { Lead } from '../../data/types';
-import { newLead, useLeads } from '../../lib/leads';
+import { useLeads } from '../../lib/leads';
 import './Leads.css';
 
-/** null = closed, 'new' = create, a Lead = rename it. */
-type Editing = null | 'new' | Lead;
-
+/** Leads are created from Discovery ("Turn into lead"); here they can be renamed or deleted. */
 export function Leads() {
   const [leads, setLeads] = useLeads();
-  const [editing, setEditing] = useState<Editing>(null);
+  const [renaming, setRenaming] = useState<Lead | null>(null);
   const [name, setName] = useState('');
 
-  const open = (target: Exclude<Editing, null>) => {
-    setName(target === 'new' ? '' : target.name);
-    setEditing(target);
-  };
-  const close = () => setEditing(null);
+  const rename = (lead: Lead) => { setName(lead.name); setRenaming(lead); };
+  const close = () => setRenaming(null);
 
   const save = () => {
     const trimmed = name.trim();
-    if (!trimmed) return;
-    if (editing === 'new') {
-      setLeads((all) => [newLead(trimmed), ...all]);
-    } else if (editing) {
-      setLeads((all) => all.map((l) => (l.id === editing.id ? { ...l, name: trimmed, editedLabel: 'Edited just now' } : l)));
-    }
+    if (!trimmed || !renaming) return;
+    setLeads((all) => all.map((l) => (l.id === renaming.id ? { ...l, name: trimmed, editedLabel: 'Edited just now' } : l)));
     close();
   };
-
-  const isNew = editing === 'new';
 
   return (
     <AppShell active="leads">
@@ -43,7 +32,6 @@ export function Leads() {
         title="Leads"
         subtitle="Open leads your team is already working on."
         compactSubtitle
-        actions={<Button onClick={() => open('new')}>New lead</Button>}
       />
 
       <CardGrid list aria-label="Leads">
@@ -54,7 +42,7 @@ export function Leads() {
               <Menu
                 label={`More actions for ${lead.name}`}
                 actions={[
-                  { label: 'Rename', onSelect: () => open(lead) },
+                  { label: 'Rename', onSelect: () => rename(lead) },
                   { label: 'Delete', danger: true, onSelect: () => setLeads((all) => all.filter((l) => l.id !== lead.id)) },
                 ]}
               />
@@ -66,18 +54,18 @@ export function Leads() {
       </CardGrid>
 
       <Modal
-        open={editing !== null}
+        open={renaming !== null}
         onClose={close}
-        title={isNew ? 'New lead' : 'Rename lead'}
+        title="Rename lead"
         onSubmit={save}
         footer={
           <>
             <Button variant="ghost" size="sm" onClick={close}>Cancel</Button>
-            <Button size="sm" type="submit" disabled={!name.trim()}>{isNew ? 'Create lead' : 'Save'}</Button>
+            <Button size="sm" type="submit" disabled={!name.trim()}>Save</Button>
           </>
         }
       >
-        <Field label="Lead name" placeholder="e.g. Q3 churn study" value={name} onChange={(e) => setName(e.target.value)} required />
+        <Field label="Lead name" value={name} onChange={(e) => setName(e.target.value)} required />
       </Modal>
     </AppShell>
   );

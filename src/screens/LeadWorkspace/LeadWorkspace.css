@@ -7,5 +7,10 @@
 }
 .h2.lead-workspace__metrics-title { margin-bottom: var(--space-1); }
 .lead-workspace__synced { margin-bottom: var(--space-3); }
-.lead-workspace__summary p { max-width: 800px; }
-.lead-workspace__summary p + p { margin-top: var(--space-3); }
+.tabs.lead-workspace__steps { margin-bottom: var(--space-4); }
+.lead-workspace__summary > p { max-width: 800px; }
+.lead-workspace__stages { display: flex; flex-direction: column; gap: var(--space-3); max-width: 800px; margin: var(--space-3) 0 var(--space-4); padding: 0; list-style: none; }
+.lead-workspace__stage { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--space-3); }
+.lead-workspace__stage-name { padding-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--color-text-secondary); }
+.lead-workspace__stage-title { font-weight: 600; }
+.lead-workspace__stage-text { color: var(--color-text-secondary); }

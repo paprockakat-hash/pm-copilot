@@ -58,15 +58,24 @@ interface ModalProps {
   /** When set, the body is a form and Enter submits it. */
   onSubmit?: () => void;
   footer: ReactNode;
-  width?: 'md' | 'lg';
+  width?: 'md' | 'lg' | 'xl';
+  /** When set, shows a close (✕) button with this name next to a larger title. */
+  closeLabel?: string;
   children?: ReactNode;
 }
 
-export function Modal({ open, onClose, title, description, onSubmit, footer, width = 'md', children }: ModalProps) {
+export function Modal({ open, onClose, title, description, onSubmit, footer, width = 'md', closeLabel, children }: ModalProps) {
   const titleId = `modal-${title.replace(/\W+/g, '-').toLowerCase()}`;
   const body = (
     <>
-      <h2 id={titleId} className="modal__title">{title}</h2>
+      {closeLabel ? (
+        <div className="modal__head">
+          <h2 id={titleId} className="modal__title modal__title--lg">{title}</h2>
+          <IconButton label={closeLabel} onClick={onClose} className="modal__close">✕</IconButton>
+        </div>
+      ) : (
+        <h2 id={titleId} className="modal__title">{title}</h2>
+      )}
       {description && <p className="modal__description">{description}</p>}
       {children}
       <div className="modal__footer">{footer}</div>

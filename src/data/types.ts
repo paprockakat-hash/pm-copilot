@@ -58,7 +58,6 @@ export interface Source {
   name: string;
   description: string;
   connected: boolean;
-  syncedLabel: string | null;
 }
 
 export interface Quarter {

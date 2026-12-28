@@ -12,7 +12,6 @@ import { Metric } from '../components/Metric';
 import { MetricCard } from '../components/MetricCard';
 import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
-import { Stat, StatGrid } from '../components/Stat';
 import { Tabs } from '../components/Tabs';
 import { ThemeCard } from '../components/ThemeCard';
 import { DEFAULT_SOURCES, OPPORTUNITIES, QUARTERS, THEMES } from '../data/sample';
@@ -96,14 +95,6 @@ export function Gallery() {
         </CardGrid>
       </Specimen>
 
-      <Specimen name="StatGrid and Stat">
-        <StatGrid>
-          <Stat value={3} label="Themes found" />
-          <Stat value={23} label="Evidence items" />
-          <Stat value={3} label="Sources scanned" />
-        </StatGrid>
-      </Specimen>
-
       <Specimen name="Tabs">
         <Tabs items={QUARTERS} selected={tab} onSelect={setTab} label="Quarter" panelId="gallery-tab-panel" />
         <p className="caption" id="gallery-tab-panel" role="tabpanel">Selected: {QUARTERS.find((q) => q.id === tab)?.label}</p>
@@ -117,11 +108,6 @@ export function Gallery() {
           parent={{ label: 'Leads', to: '/' }}
           actions={<Button variant="secondary">Add evidence</Button>}
         />
-      </Specimen>
-
-      <Specimen name="Tabs with status">
-        <Tabs items={[{ id: 'decide', label: 'Decide what matters', status: 'In progress' }, { id: 'spec', label: 'Write the spec', status: 'Up next' }]} selected="decide" onSelect={() => {}} label="Workflow steps" panelId="gallery-steps" />
-        <div id="gallery-steps" role="tabpanel" />
       </Specimen>
 
       <Specimen name="MetricCard and MetricChart">
@@ -147,7 +133,7 @@ export function Gallery() {
 
       <Specimen name="SourceRow">
         <ul className="source-list">
-          {DEFAULT_SOURCES.slice(1).map((s) => <SourceRow key={s.id} source={s} onToggle={() => {}} />)}
+          {DEFAULT_SOURCES.slice(2).map((s) => <SourceRow key={s.id} source={s} onToggle={() => {}} />)}
         </ul>
       </Specimen>
 

@@ -1,4 +1,4 @@
-# PM Copilot
+# signalwise (project folder and repository: pm-copilot)
 
 Front-end prototype of the AI Product Discovery Tool. The product brief is `../brief.md`; the design system is `design-system.md` (live reference: `design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
 
@@ -40,6 +40,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `--color-accent-text` — accent as a text colour (ghost buttons, links, selected tab and nav, current step). Light: indigo-600 like the fill; dark: indigo-300, because indigo-500 text on dark surfaces is 2.6–3.5:1. Use `--color-accent-primary` only for fills and borders.
 - Dark `--color-accent-primary-hover` is indigo-600 (was indigo-400: white text on it is 3.6:1).
 - `--color-tooltip-bg` / `--color-tooltip-text` — chart tooltip.
+- `--color-logo-accent`, `--color-logo-bg`, `--color-nav-active-*`, `--font-wordmark` — brand, third-party logos and the active nav item.
 
 ## Components (`src/components/`)
 
@@ -51,7 +52,6 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `Button` | `variant`: primary, secondary, ghost, danger; `size`: md, sm |
 | `IconButton` | Square icon-only button, needs `label` |
 | `Card` | Surface card; `CardGrid` lays cards out 3-up. `interactive` + a `CardLink` inside makes the whole card a link with the stronger hover (Leads) |
-| `StatGrid` / `Stat` | "At a glance" number tiles |
 | `Badge` | Confidence badge: high, medium, low |
 | `Chip` | Text button for evidence links ("6 quotes, 2 metrics") |
 | `Quote` | Customer quote in serif italic with attribution and optional date |
@@ -59,13 +59,13 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `Field` | Label + text input or textarea |
 | `Modal` | Centered dialog with title, body and footer actions |
 | `SidePanel` | Right-hand drawer dialog (theme details; `size="sm"` for evidence) |
-| `Tabs` | Underlined tab list with arrow-key navigation; optional status line per tab |
+| `Tabs` | Underlined tab list with arrow-key navigation |
 | `Menu` | Kebab (⋮) button with a dropdown of actions |
 | `EmptyState` | Icon, title, message and an action |
 | `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
-| `SourceRow` | Connector row with avatar, status and connect action |
+| `SourceRow` | Connector row with logo, description and connect action |
 
 ## Folders
 

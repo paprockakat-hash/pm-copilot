@@ -90,6 +90,8 @@ Semantic tokens are what components reference. Name stays fixed across modes; va
 
 **Charts.** Series and the highlighted bar use `color.accent.text`; other bars `color.border.interactive`; gridlines `color.border.default`. Tooltips use `color.tooltip.bg` / `color.tooltip.text` (`neutral.900` / `neutral.0` light, `neutral.50` / `neutral.900` dark). Every chart has a text description, and values shown on hover are also reachable by keyboard.
 
+**Brand.** The product is **signalwise**. Wordmark: Outfit 600, 22px, -0.03em (`--font-wordmark`), with the three-quarter-circle mark (`color.logo.accent` `#3dbfa8`, `color.accent.primary`, `color.text.primary`). Active nav item: `color.nav.active.bg` / `.text` (light: 12% accent with accent text; dark: 35% accent with primary text). Third-party logos sit on `color.logo.bg` (white in dark mode).
+
 **Fill vs. text.** `color.accent.primary` and `color.danger.fill` are fills (buttons, toggles, borders, progress); text on them is `color.text.onAccent`. When the accent or danger colour is itself the text — ghost buttons, links, selected tab/nav item, current step, error messages — use `color.accent.text` or `color.danger`. In light mode each pair is the same colour; in dark mode they split, because a colour that carries white text well is too dark to read as text on the dark surfaces.
 
 **Gradient.** `gradient.empty` (`--gradient-empty`): `linear-gradient(135deg, indigo.600, teal.700)` — the empty-state icon. Decorative only.
