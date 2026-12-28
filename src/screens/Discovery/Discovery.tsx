@@ -7,7 +7,6 @@ import { PanelSubhead, SidePanel } from '../../components/Dialog';
 import { EmptyState } from '../../components/EmptyState';
 import { PageHeader } from '../../components/PageHeader';
 import { Quote } from '../../components/Quote';
-import { Stat, StatGrid } from '../../components/Stat';
 import { Tabs, tabId } from '../../components/Tabs';
 import { ThemeCard } from '../../components/ThemeCard';
 import { QUARTERS, QUARTER_WITH_DATA, THEMES } from '../../data/sample';
@@ -50,15 +49,6 @@ export function Discovery() {
       <div id={PANEL_ID} role="tabpanel" aria-labelledby={tabId(quarter)}>
         {quarter === QUARTER_WITH_DATA ? (
           <>
-            <section className="section" aria-labelledby="glance-title">
-              <h2 className="h2" id="glance-title">At a glance</h2>
-              <StatGrid>
-                <Stat value={themes.length} label="Themes found" />
-                <Stat value={23} label="Evidence items" />
-                <Stat value={3} label="Sources scanned" />
-              </StatGrid>
-            </section>
-
             <section className="section" aria-labelledby="themes-title">
               <h2 className="h2" id="themes-title">Themes</h2>
               {themes.length ? (

@@ -12,7 +12,6 @@ import { Metric } from '../components/Metric';
 import { MetricCard } from '../components/MetricCard';
 import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
-import { Stat, StatGrid } from '../components/Stat';
 import { Tabs } from '../components/Tabs';
 import { ThemeCard } from '../components/ThemeCard';
 import { DEFAULT_SOURCES, OPPORTUNITIES, QUARTERS, THEMES } from '../data/sample';
@@ -94,14 +93,6 @@ export function Gallery() {
             </Card>
           ))}
         </CardGrid>
-      </Specimen>
-
-      <Specimen name="StatGrid and Stat">
-        <StatGrid>
-          <Stat value={3} label="Themes found" />
-          <Stat value={23} label="Evidence items" />
-          <Stat value={3} label="Sources scanned" />
-        </StatGrid>
       </Specimen>
 
       <Specimen name="Tabs">

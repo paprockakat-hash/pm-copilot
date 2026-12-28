@@ -11,4 +11,4 @@
   padding-top: var(--space-3);
   border-top: 1px solid var(--color-border-default);
 }
-.theme-card__primary { margin-right: auto; }
+.theme-card__primary { margin-left: auto; }

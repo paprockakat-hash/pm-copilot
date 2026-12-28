@@ -7,7 +7,6 @@ export const DEFAULT_LEADS: Lead[] = [
   { id: 'onboarding', name: 'Onboarding drop-off audit', editedLabel: 'Edited yesterday', stage: 'Spec', creator: 'Priya Shah', createdLabel: 'Nov 2' },
   { id: 'enterprise', name: 'Enterprise tier expansion ask', editedLabel: 'Edited 3 days ago', stage: 'Synthesis', creator: 'Marcus Lee', createdLabel: 'Nov 5' },
   { id: 'rate-limit', name: 'API rate-limit complaints', editedLabel: 'Edited 1 week ago', stage: 'Spec', creator: 'Tom Baker', createdLabel: 'Oct 20' },
-  { id: 'trial', name: 'Self-serve trial conversion', editedLabel: 'Edited 2 weeks ago', stage: 'Synthesis', creator: 'Elena Rossi', createdLabel: 'Oct 25' },
 ];
 
 export const QUARTERS: Quarter[] = [
