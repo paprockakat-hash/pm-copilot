@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { OPPORTUNITIES } from '../../data/sample';
 import { evidenceLabel } from '../../lib/evidence';
-import { leadSummary, stepsWithStatus } from './content';
+import { leadSummary } from './content';
 import { specDraft } from './LeadWorkspace';
 
 describe('specDraft', () => {
@@ -22,14 +22,15 @@ describe('evidenceLabel', () => {
   });
 });
 
-describe('lead workspace content', () => {
-  it('marks "Write the spec" in progress once a spec exists', () => {
-    expect(stepsWithStatus(0)[1].status).toBe('Up next');
-    expect(stepsWithStatus(1)[1].status).toBe('In progress');
+describe('leadSummary', () => {
+  it('places each opportunity at its stage', () => {
+    expect(leadSummary(OPPORTUNITIES).stages.map((s) => s.title)).toEqual([
+      'Streamline onboarding checklist', 'Clarify pricing tiers in-app', 'Raise default export limits',
+    ]);
   });
 
-  it('names the top and weakest opportunities in the summary', () => {
-    expect(leadSummary(OPPORTUNITIES)[1]).toContain('Clarify pricing tiers in-app has the strongest case');
-    expect(leadSummary(OPPORTUNITIES)[1]).toContain('while Raise default export limits can wait');
+  it('names the top and weakest opportunities in the next step', () => {
+    expect(leadSummary(OPPORTUNITIES).next).toContain('Clarify pricing tiers in-app has the strongest evidence');
+    expect(leadSummary(OPPORTUNITIES).next).toContain('Raise default export limits can wait');
   });
 });

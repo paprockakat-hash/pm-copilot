@@ -19,8 +19,3 @@
 }
 .tabs__tab:hover { color: var(--color-text-primary); }
 .tabs__tab[aria-selected='true'] { color: var(--color-accent-text); border-bottom-color: var(--color-accent-primary); }
-
-/* Two-line tabs (workflow steps). */
-.tabs--with-status { margin-bottom: var(--space-4); }
-.tabs--with-status .tabs__tab { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left; }
-.tabs__status { font-size: 12px; font-weight: 400; color: var(--color-text-secondary); }

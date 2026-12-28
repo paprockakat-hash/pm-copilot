@@ -110,11 +110,6 @@ export function Gallery() {
         />
       </Specimen>
 
-      <Specimen name="Tabs with status">
-        <Tabs items={[{ id: 'decide', label: 'Decide what matters', status: 'In progress' }, { id: 'spec', label: 'Write the spec', status: 'Up next' }]} selected="decide" onSelect={() => {}} label="Workflow steps" panelId="gallery-steps" />
-        <div id="gallery-steps" role="tabpanel" />
-      </Specimen>
-
       <Specimen name="MetricCard and MetricChart">
         <ul className="metric-card-list">
           {OPPORTUNITIES.flatMap((o) => o.metrics.flatMap((m) => (m.chart ? [<MetricCard key={m.text} {...m} chart={m.chart} opportunity={o.title} />] : [])))}

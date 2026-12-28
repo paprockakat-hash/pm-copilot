@@ -59,7 +59,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `Field` | Label + text input or textarea |
 | `Modal` | Centered dialog with title, body and footer actions |
 | `SidePanel` | Right-hand drawer dialog (theme details; `size="sm"` for evidence) |
-| `Tabs` | Underlined tab list with arrow-key navigation; optional status line per tab |
+| `Tabs` | Underlined tab list with arrow-key navigation |
 | `Menu` | Kebab (⋮) button with a dropdown of actions |
 | `EmptyState` | Icon, title, message and an action |
 | `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |

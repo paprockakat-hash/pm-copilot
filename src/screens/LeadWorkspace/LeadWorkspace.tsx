@@ -14,7 +14,7 @@ import { OPPORTUNITIES } from '../../data/sample';
 import type { Opportunity } from '../../data/types';
 import { useLeads } from '../../lib/leads';
 import { usePersistentState } from '../../lib/storage';
-import { leadSummary, STEPS, stepsWithStatus } from './content';
+import { leadSummary, STEPS } from './content';
 import './LeadWorkspace.css';
 
 const STEP_PANEL_ID = 'step-panel';
@@ -53,7 +53,7 @@ export function LeadWorkspace() {
   const productMetrics = OPPORTUNITIES.flatMap((o) =>
     o.metrics.flatMap((m) => (m.chart ? [{ ...m, chart: m.chart, opportunity: o.title }] : [])),
   );
-  const [summary, nextStep] = leadSummary(OPPORTUNITIES);
+  const summary = leadSummary(OPPORTUNITIES);
 
   return (
     <AppShell active="leads">
@@ -67,11 +67,12 @@ export function LeadWorkspace() {
       <section className="section" aria-labelledby="progress-title">
         <h2 className="h2" id="progress-title">Progress</h2>
         <Tabs
-          items={stepsWithStatus(specIds.length)}
+          items={[...STEPS]}
           selected={step}
           onSelect={setStep}
           label="Workflow steps"
           panelId={STEP_PANEL_ID}
+          className="lead-workspace__steps"
         />
       </section>
 
@@ -106,8 +107,19 @@ export function LeadWorkspace() {
 
             <section className="section lead-workspace__summary" aria-labelledby="summary-title">
               <h2 className="h2" id="summary-title">Summary</h2>
-              <p>{summary}</p>
-              <p>{nextStep}</p>
+              <p>{summary.lead}</p>
+              <ul className="lead-workspace__stages" aria-label="Where each opportunity shows up">
+                {summary.stages.map((s) => (
+                  <li key={s.stage} className="lead-workspace__stage">
+                    <span className="lead-workspace__stage-name">{s.stage}</span>
+                    <div>
+                      <p className="lead-workspace__stage-title">{s.title}</p>
+                      <p className="lead-workspace__stage-text">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <p>{summary.next}</p>
             </section>
           </>
         )}

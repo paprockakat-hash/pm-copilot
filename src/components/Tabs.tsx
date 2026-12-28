@@ -4,8 +4,6 @@ import './Tabs.css';
 export interface TabItem {
   id: string;
   label: string;
-  /** Small second line under the label, e.g. "In progress". */
-  status?: string;
 }
 
 interface TabsProps {
@@ -15,12 +13,13 @@ interface TabsProps {
   label: string;
   /** id of the tab panel these tabs control. */
   panelId: string;
+  className?: string;
 }
 
 export const tabId = (id: string) => `tab-${id}`;
 
 /** Tab list with roving focus: arrow keys, Home and End move between tabs. */
-export function Tabs({ items, selected, onSelect, label, panelId }: TabsProps) {
+export function Tabs({ items, selected, onSelect, label, panelId, className = '' }: TabsProps) {
   const refs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -38,7 +37,7 @@ export function Tabs({ items, selected, onSelect, label, panelId }: TabsProps) {
   };
 
   return (
-    <div className={`tabs${items.some((t) => t.status) ? ' tabs--with-status' : ''}`} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
+    <div className={`tabs ${className}`.trim()} role="tablist" aria-label={label} onKeyDown={onKeyDown}>
       {items.map((t) => (
         <button
           key={t.id}
@@ -53,7 +52,6 @@ export function Tabs({ items, selected, onSelect, label, panelId }: TabsProps) {
           onClick={() => onSelect(t.id)}
         >
           {t.label}
-          {t.status && <span className="tabs__status">{t.status}</span>}
         </button>
       ))}
     </div>
