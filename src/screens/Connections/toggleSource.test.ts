@@ -3,14 +3,14 @@ import { DEFAULT_SOURCES } from '../../data/sample';
 import { toggleSource } from './Connections';
 
 describe('toggleSource', () => {
-  it('connects a source and marks it just synced', () => {
-    const gong = toggleSource(DEFAULT_SOURCES, 'gong').find((s) => s.id === 'gong');
-    expect(gong).toMatchObject({ connected: true, syncedLabel: 'Last synced just now' });
+  it('reconnects a disconnected source', () => {
+    const gong = toggleSource(toggleSource(DEFAULT_SOURCES, 'gong'), 'gong').find((s) => s.id === 'gong');
+    expect(gong).toMatchObject({ connected: true });
   });
 
-  it('disconnects a source and clears the sync label', () => {
+  it('disconnects a source', () => {
     const notion = toggleSource(DEFAULT_SOURCES, 'notion').find((s) => s.id === 'notion');
-    expect(notion).toMatchObject({ connected: false, syncedLabel: null });
+    expect(notion).toMatchObject({ connected: false });
   });
 
   it('leaves other sources alone', () => {

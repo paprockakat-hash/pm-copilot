@@ -133,7 +133,7 @@ export function Gallery() {
 
       <Specimen name="SourceRow">
         <ul className="source-list">
-          {DEFAULT_SOURCES.slice(1).map((s) => <SourceRow key={s.id} source={s} onToggle={() => {}} />)}
+          {DEFAULT_SOURCES.slice(2).map((s) => <SourceRow key={s.id} source={s} onToggle={() => {}} />)}
         </ul>
       </Specimen>
 

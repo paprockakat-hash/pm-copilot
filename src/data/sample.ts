@@ -104,7 +104,8 @@ export const OPPORTUNITIES: Opportunity[] = [
 ];
 
 export const DEFAULT_SOURCES: Source[] = [
-  { id: 'gong', name: 'Gong', description: 'Sales and customer call transcripts.', connected: false, syncedLabel: null },
-  { id: 'jira', name: 'Jira', description: 'Support tickets and engineering issues.', connected: false, syncedLabel: null },
-  { id: 'notion', name: 'Notion', description: 'Docs, interview notes and specs.', connected: true, syncedLabel: 'Last synced 3 hours ago' },
+  { id: 'amplitude', name: 'Amplitude', description: 'Product analytics and usage events.', connected: true },
+  { id: 'gong', name: 'Gong', description: 'Sales and customer call transcripts.', connected: true },
+  { id: 'jira', name: 'Jira', description: 'Support tickets and engineering issues.', connected: true },
+  { id: 'notion', name: 'Notion', description: 'Docs, interview notes and specs.', connected: true },
 ];

@@ -65,7 +65,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
-| `SourceRow` | Connector row with avatar, status and connect action |
+| `SourceRow` | Connector row with logo, description and connect action |
 
 ## Folders
 

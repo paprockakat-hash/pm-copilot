@@ -60,6 +60,7 @@
     border-right: none;
     border-bottom: 1px solid var(--color-border-default);
   }
-  .sidebar__nav { flex-direction: row; flex-wrap: wrap; }
+  .sidebar__nav { flex-direction: row; flex-wrap: wrap; gap: var(--space-1); }
+  .sidebar__item { gap: var(--space-2); padding: var(--space-2); font-size: 14px; }
   .app-shell__content { padding: var(--space-6) var(--space-4); }
 }
