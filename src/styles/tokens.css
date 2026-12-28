@@ -28,6 +28,10 @@
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-600);
   --color-tooltip-bg: var(--p-neutral-900);
+  --color-logo-accent: #3dbfa8;
+  --color-logo-bg: transparent;
+  --color-nav-active-bg: color-mix(in srgb, var(--p-indigo-600) 12%, var(--p-neutral-100));
+  --color-nav-active-text: var(--p-indigo-600);
   --color-tooltip-text: var(--p-neutral-0);
   --color-accent-primary-hover: var(--p-indigo-700);
   /* Accent used as TEXT (links, ghost buttons, selected tab/nav). Same as the fill in light mode. */
@@ -53,6 +57,7 @@
 
   /* type + spacing + radius + motion */
   --font-sans: -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-wordmark: 'Outfit', var(--font-sans);
   --font-serif: Georgia, "Times New Roman", serif;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
   --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
@@ -72,6 +77,9 @@
   --color-text-on-accent: #ffffff;
   --color-accent-primary: var(--p-indigo-500);
   --color-tooltip-bg: var(--p-neutral-50);
+  --color-logo-bg: var(--p-neutral-0);
+  --color-nav-active-bg: color-mix(in srgb, var(--p-indigo-500) 35%, var(--p-indigo-900));
+  --color-nav-active-text: var(--p-neutral-50);
   --color-tooltip-text: var(--p-neutral-900);
   /* Design system had indigo-400 here: white text on it is 3.6:1, below AA. indigo-600 gives 7.6:1. */
   --color-accent-primary-hover: var(--p-indigo-600);
