@@ -64,3 +64,39 @@ export interface Quarter {
   id: string;
   label: string;
 }
+
+export interface EvidenceRefs {
+  quoteRefs: number[];
+  metricRefs: number[];
+}
+
+export interface SpecChange extends EvidenceRefs {
+  id: string;
+  text: string;
+}
+
+export interface SpecTask {
+  id: string;
+  text: string;
+  /** "Done when…" */
+  done: string;
+  /** The change this task delivers; its evidence is the task's evidence. */
+  changeId: string;
+  ticked?: boolean;
+}
+
+export interface SpecDraft {
+  problem: string;
+  goal: string;
+  goalQuoteRefs: number[];
+  goalMetricRefs: number[];
+  changes: SpecChange[];
+  outOfScope: string;
+  tasks: SpecTask[];
+}
+
+export interface Spec extends SpecDraft {
+  title: string;
+  status: 'Draft' | 'Ready';
+  edited: string;
+}

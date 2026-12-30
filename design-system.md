@@ -86,7 +86,7 @@ Semantic tokens are what components reference. Name stays fixed across modes; va
 | `color.confidence.low.bg` | `--color-confidence-low-bg` | `neutral.100` `#eeeef5` | `indigo.900` `#1a1e47` |
 | `color.focusRing` | `--color-focus-ring` | `indigo.600` `#4147b3` | `teal.300` `#5cc9b3` |
 
-**Links.** Text links and link-styled controls (evidence chip, breadcrumb, inline links) are **always underlined**, so they never rely on colour alone (WCAG 1.4.1). On hover they darken and keep the underline. Navigation items, buttons and whole-card links are not covered. Hover colours, light / dark: `color.accent.secondary.hover` `teal.900` / `teal.400` · `color.text.secondary.hover` `neutral.900` / `neutral.400` · `color.accent.text.hover` `indigo.800` / mix of `indigo.300` and `indigo.400`. All stay at 4.5:1 or better on `bg` and `surface`.
+**Links.** Text links and link-styled controls (evidence chip, inline links) are **always underlined**, so they never rely on colour alone (WCAG 1.4.1). On hover they darken and keep the underline. Navigation items, buttons and whole-card links are not covered. Hover colours, light / dark: `color.accent.secondary.hover` `teal.900` / `teal.400` · `color.text.secondary.hover` `neutral.900` / `neutral.400` · `color.accent.text.hover` `indigo.800` / mix of `indigo.300` and `indigo.400`. All stay at 4.5:1 or better on `bg` and `surface`.
 
 **Charts.** Series and the highlighted bar use `color.accent.text`; other bars `color.border.interactive`; gridlines `color.border.default`. Tooltips use `color.tooltip.bg` / `color.tooltip.text` (`neutral.900` / `neutral.0` light, `neutral.50` / `neutral.900` dark). Every chart has a text description, and values shown on hover are also reachable by keyboard.
 

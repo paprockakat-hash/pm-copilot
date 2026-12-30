@@ -1,0 +1,35 @@
+.file-list { display: flex; flex-direction: column; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+
+.file-row {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  transition: box-shadow var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out;
+}
+.file-row:not(.file-row--open):hover { box-shadow: var(--shadow-md); border-color: var(--color-border-interactive); }
+
+.file-row__head { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); padding: var(--space-4); }
+.file-row__text { flex: 1 1 220px; min-width: 0; }
+.file-row__title { margin-bottom: 2px; overflow-wrap: anywhere; }
+.file-row__action { position: relative; z-index: 1; }
+.file-row__toggle {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+/* Stretch the toggle's click area over the whole header. */
+.file-row__toggle::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius-md); }
+.file-row__toggle:hover { color: var(--color-text-primary); }
+.file-row__toggle svg { transition: transform var(--duration-fast) ease-out; }
+.file-row--open .file-row__toggle svg { transform: rotate(180deg); }
+.file-row__body { padding: var(--space-4); border-top: 1px solid var(--color-border-default); }
+@media (prefers-reduced-motion: reduce) { .file-row__toggle svg { transition: none; } }

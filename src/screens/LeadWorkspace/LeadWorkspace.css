@@ -1,10 +1,3 @@
-.lead-workspace__soon {
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-md);
-  color: var(--color-text-secondary);
-}
 .h2.lead-workspace__metrics-title { margin-bottom: var(--space-1); }
 .lead-workspace__synced { margin-bottom: var(--space-3); }
 .tabs.lead-workspace__steps { margin-bottom: var(--space-4); }
@@ -14,3 +7,22 @@
 .lead-workspace__stage-name { padding-top: 2px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--color-text-secondary); }
 .lead-workspace__stage-title { font-weight: 600; }
 .lead-workspace__stage-text { color: var(--color-text-secondary); }
+
+.lead-workspace__tile { align-items: flex-start; }
+.lead-workspace__tile-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-4); width: 100%; margin-bottom: var(--space-1); }
+.lead-workspace__tile .chip { margin: var(--space-3) 0 var(--space-4); }
+.lead-workspace__tile .button { align-self: flex-end; margin-top: auto; }
+
+.lead-workspace__build-hint { margin-bottom: var(--space-3); }
+.lead-workspace__copy { min-width: 104px; }
+.lead-workspace__tasks-title { margin-bottom: var(--space-2); }
+.lead-workspace__tasks { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.lead-workspace__task { padding: var(--space-3) var(--space-4); background: var(--color-bg); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); }
+.lead-workspace__task-label { display: flex; align-items: flex-start; gap: var(--space-4); cursor: pointer; }
+.lead-workspace__task-label input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--color-accent-primary); cursor: pointer; }
+.lead-workspace__task-text { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.lead-workspace__task-done { display: block; font-size: 13px; color: var(--color-text-secondary); overflow-wrap: anywhere; }
+.lead-workspace__task--done .lead-workspace__task-text { color: var(--color-text-secondary); }
+/* 36px = checkbox width plus the label gap, so the note lines up with the text. */
+.lead-workspace__task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 0 36px; font-size: 12px; color: var(--color-text-secondary); }
+.lead-workspace__task-meta .chip { font-size: 12px; }
