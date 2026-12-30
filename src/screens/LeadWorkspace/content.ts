@@ -1,11 +1,12 @@
 import type { Opportunity } from '../../data/types';
 
 export const STEPS = [
-  { id: 'decide', label: 'Decide what matters' },
-  { id: 'spec', label: 'Write the spec' },
+  { id: 'decide', label: 'Evidence' },
+  { id: 'spec', label: 'Specs' },
   { id: 'build', label: 'Build' },
-  { id: 'measure', label: 'Measure' },
 ] as const;
+
+export type StepId = (typeof STEPS)[number]['id'];
 
 /** The summary: one lead sentence, where each opportunity shows up, and what to do next. Expects the three sample opportunities, ranked. */
 export function leadSummary(opportunities: Opportunity[]) {

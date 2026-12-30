@@ -3,7 +3,10 @@ import { Badge, Chip } from '../components/Badge';
 import { Button, IconButton } from '../components/Button';
 import { Card, CardGrid, CardLink } from '../components/Card';
 import { Modal, PanelSubhead, SidePanel } from '../components/Dialog';
+import { AutoTextArea } from '../components/AutoTextArea';
 import { EmptyState } from '../components/EmptyState';
+import { FileRow } from '../components/FileRow';
+import { Toast } from '../components/Toast';
 import { Field } from '../components/Field';
 import { Menu } from '../components/Menu';
 import { OpportunityRow } from '../components/OpportunityRow';
@@ -31,6 +34,8 @@ export function Gallery() {
   const [tab, setTab] = useState('q3');
   const [modal, setModal] = useState(false);
   const [panel, setPanel] = useState(false);
+  const [fileOpen, setFileOpen] = useState(false);
+  const [toast, setToast] = useState(false);
   const dark = document.documentElement.dataset.theme === 'dark';
 
   return (
@@ -137,7 +142,25 @@ export function Gallery() {
         </ul>
       </Specimen>
 
+      <Specimen name="AutoTextArea">
+        <AutoTextArea aria-label="Task title" tone="strong" defaultValue="Add a plan limit warning" />
+      </Specimen>
+
+      <Specimen name="FileRow">
+        <ul className="file-list">
+          <FileRow title="Clarify pricing tiers in-app" summary="4 changes · 4 tasks · Created just now" badge={<Badge confidence="low">Draft</Badge>} toggleLabel="Spec details" open={fileOpen} onToggle={() => setFileOpen((o) => !o)}>
+            <p className="caption">The spec goes here.</p>
+          </FileRow>
+        </ul>
+      </Specimen>
+
+      <Specimen name="Toast">
+        <Button variant="secondary" size="sm" onClick={() => setToast(true)}>Show toast</Button>
+        {toast && <Toast message="Task removed." actionLabel="Undo" onAction={() => setToast(false)} onDismiss={() => setToast(false)} />}
+      </Specimen>
+
       <Specimen name="EmptyState">
+        <EmptyState title="Nothing in build yet" message="Specs you mark as ready will show here." icon={<><circle cx="12" cy="12" r="8" /><path d="M12 8V12L14.5 14.5" /></>} />
         <EmptyState
           title="No evidence scanned yet for Q4 2026"
           message="Add evidence from that period across your connected sources to surface themes here."

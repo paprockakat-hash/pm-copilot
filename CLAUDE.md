@@ -25,7 +25,7 @@ Vercel project `appappapp/pm-copilot` deploys every push to `main` to production
 3. **One CSS file per component**, beside it (`Button.tsx` + `Button.css`). Class names start with the component's name (`.button`, `.button--primary`). Screens may have their own `Screen.css` for layout only.
 4. **Accessible by default.** Use real `<button>`, `<a>`, `<label>` + `<input>`. Icon-only buttons get `aria-label`. Modals and side panels use the `Modal`/`SidePanel` components (native `<dialog>`: focus trap, Escape and focus return come for free). Keep a visible focus ring (`--color-focus-ring`). Text contrast 4.5:1 (design-system.md lists the verified pairs).
 5. **Layout targets:** desktop first, works down to tablet (768px). Below that, nothing may overflow or overlap, but there is no dedicated phone layout (brief non-goal).
-6. **Links** (evidence chip, breadcrumb, inline text links) are always underlined and darken on hover with the matching `--color-*-hover` token. Never underline-on-hover only.
+6. **Links** (evidence chip, inline text links) are always underlined and darken on hover with the matching `--color-*-hover` token. Never underline-on-hover only.
 7. **Copy** comes from the mockups and `src/data/`. Don't invent stats.
 8. **Commits:** small, one working step each, clear message, `npm run check` passing.
 
@@ -48,7 +48,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | --- | --- |
 | `AppShell` | Sidebar + main content column; every screen renders inside it |
 | `Sidebar` | Wordmark and main nav (Leads, Discovery, Connectors) |
-| `PageHeader` | H1, subtitle, optional actions, breadcrumb and back link |
+| `PageHeader` | H1, subtitle, optional actions and back button |
 | `Button` | `variant`: primary, secondary, ghost, danger; `size`: md, sm |
 | `IconButton` | Square icon-only button, needs `label` |
 | `Card` | Surface card; `CardGrid` lays cards out 3-up. `interactive` + a `CardLink` inside makes the whole card a link with the stronger hover (Leads) |
@@ -61,7 +61,10 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `SidePanel` | Right-hand drawer dialog (theme details; `size="sm"` for evidence) |
 | `Tabs` | Underlined tab list with arrow-key navigation |
 | `Menu` | Kebab (⋮) button with a dropdown of actions |
-| `EmptyState` | Icon, title, message and an action |
+| `EmptyState` | Title, message and action; with `icon` it sits on the page without a box |
+| `FileRow` | Expandable spec file row with status badge and optional action |
+| `AutoTextArea` | Textarea that grows with its text |
+| `Toast` | Message with one action (Undo); stays until used or dismissed |
 | `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
@@ -75,3 +78,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `src/gallery/` — component gallery page at `/gallery`
 - `src/data/` — mock dataset and its types
 - `src/lib/` — localStorage hook, theme helper
+
+## Specs and Build
+
+Spec drafts are mock data (`src/data/specs.ts`); the logic (summary, progress, add/remove/undo, copyable markdown) is pure and tested in `src/lib/spec.ts`. A lead's specs are saved under `lead.<id>.specs`.
