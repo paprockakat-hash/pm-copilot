@@ -15,3 +15,7 @@
 .metric-chart__bar { fill: var(--color-border-interactive); }
 .metric-chart__bar--focus { fill: var(--color-accent-text); }
 .metric-chart__hit { fill: transparent; }
+.metric-chart__dot--quiet { fill: var(--color-border-interactive); }
+.metric-chart__line--quiet { stroke: var(--color-border-interactive); }
+.metric-chart__link { stroke: var(--color-border-default); stroke-width: 4; }
+.metric-chart__limit { stroke: var(--color-text-primary); stroke-width: 1; stroke-dasharray: 4 4; }
