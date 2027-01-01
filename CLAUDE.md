@@ -1,8 +1,18 @@
 # signalwise (project folder and repository: pm-copilot)
 
-Front-end prototype of the AI Product Discovery Tool. The product brief is `../brief.md`; the design system is `design-system.md` (live reference: `design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
+Front-end prototype of the AI Product Discovery Tool. The product brief is `brief.md`; the design system is `design-system.md` (live reference: `design-system.html`). The screen mockups are the Design canvas "PM Copilot": https://claude.ai/code/artifact/2c371c6f-f09d-47f1-adf5-321c170fa621
 
 Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accounts, no real AI: every output is mock data in `src/data/`. State is kept in localStorage only (brief non-goal: no persistence beyond the browser).
+
+## How we work
+
+1. **Plan first.** Before writing code for a design or a new feature, propose the approach, folder changes and build order, and wait for approval. Ask about design gaps as short questions.
+2. **Design changes come from the Design canvas.** List its files and compare them with what is built before planning.
+3. **Keep it boring.** Stick to the stack above, and explain technical choices in plain words.
+4. **Build order:** tokens (CSS variables) first, then components on the gallery page, then screens one by one. For each screen, open the preview, compare it with the mockup and list the differences as concrete fixes.
+5. **One branch per change.** Push and open a pull request only when asked. The owner merges.
+6. **Verify before handing over:** `npm run check` passes, every changed screen is checked at 768px and 375px, and keyboard focus order is checked.
+7. **Keep these choices where the mockup differs:** links are always underlined, and a disconnected source stays listed with a Connect button.
 
 ## Run and test
 
