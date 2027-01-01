@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { NavLink } from 'react-router';
+import { TopBar } from './TopBar';
 import './AppShell.css';
 
 export type NavSection = 'leads' | 'discovery' | 'connectors';
@@ -47,14 +48,17 @@ export function Sidebar({ active }: { active: NavSection }) {
   );
 }
 
-/** Sidebar + centered content column. `active` highlights a nav item (a lead page keeps "Leads" lit). */
+/** Sidebar, then the top bar over a centered content column. `active` highlights a nav item (a lead page keeps "Leads" lit). */
 export function AppShell({ active, children }: { active: NavSection; children: ReactNode }) {
   return (
     <div className="app-shell">
       <Sidebar active={active} />
-      <main className="app-shell__content">
-        <div className="app-shell__main">{children}</div>
-      </main>
+      <div className="app-shell__column">
+        <TopBar />
+        <main className="app-shell__content">
+          <div className="app-shell__main">{children}</div>
+        </main>
+      </div>
     </div>
   );
 }

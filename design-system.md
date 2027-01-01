@@ -19,7 +19,8 @@ Primitives are the raw palette. Nothing in the UI should reference a primitive d
 | `indigo.50` | `#eef0fb` | |
 | `indigo.100` | `#dde1f7` | |
 | `indigo.200` | `#b9c0ef` | |
-| `indigo.300` | `#94a0e6` | Dark-mode accent text (links, ghost buttons, selected nav/tab) |
+| `indigo.300` | `#94a0e6` | |
+| `indigo.accentDark` | `#a9b4f7` | Dark-mode accent text (links, ghost buttons, selected tab) |
 | `indigo.400` | `#6f7fde` | |
 | `indigo.500` | `#4f5fd1` | Dark-mode accent/button fill — fill only, never text on dark surfaces (2.6–3.5:1) |
 | `indigo.600` | `#4147b3` | Light-mode accent fill and accent text; dark-mode button hover |
@@ -71,7 +72,7 @@ Semantic tokens are what components reference. Name stays fixed across modes; va
 | `color.text.onAccent` | `--color-text-on-accent` | `#ffffff` | `#ffffff` |
 | `color.accent.primary` | `--color-accent-primary` | `indigo.600` `#4147b3` | `indigo.500` `#4f5fd1` |
 | `color.accent.primaryHover` | `--color-accent-primary-hover` | `indigo.700` `#343a8f` | `indigo.600` `#4147b3` |
-| `color.accent.text` | `--color-accent-text` | `indigo.600` `#4147b3` | `indigo.300` `#94a0e6` |
+| `color.accent.text` | `--color-accent-text` | `indigo.600` `#4147b3` | `indigo.accentDark` `#a9b4f7` |
 | `color.accent.secondary` | `--color-accent-secondary` | `teal.700` `#1f786a` | `teal.300` `#5cc9b3` |
 | `color.danger` | `--color-danger` | `danger.700` `#b3261b` | `danger.300dark` `#ff8a7a` |
 | `color.danger.bg` | `--color-danger-bg` | `danger.50` `#fdeceb` | `#2e1512` |
@@ -299,6 +300,12 @@ Two deliberate, documented exceptions:
 ---
 
 ## Changelog
+
+### Top bar — 2027-01-01
+
+- **New `TopBar`**, sticky above every screen (`--top-bar-height` 56px), with a light/dark switch. The theme follows the operating system until the switch is used.
+- **Dark `color.accent.text` → `#a9b4f7`**, from the Design canvas.
+- **Task checkboxes** are drawn from tokens (`--color-input-bg`, `--color-border-interactive`, `--icon-check`).
 
 ### Documentation — 2026-12-22
 

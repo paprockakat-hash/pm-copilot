@@ -13,7 +13,7 @@
   --p-danger-50:#fdeceb; --p-danger-500:#d33d2c; --p-danger-700:#b3261b; --p-danger-300dark:#ff8a7a;
   --p-neutral-0:#ffffff; --p-neutral-50:#f7f7fb; --p-neutral-100:#eeeef5; --p-neutral-300:#c9c9dc;
   --p-neutral-400:#a9a8c2; --p-neutral-500:#8784a3; --p-neutral-600:#5f5d79; --p-neutral-900:#1c1b29;
-  --p-indigo-border-dark:#332f5e; --p-indigo-borderInteractive-dark:#6f67ae;
+  --p-indigo-accent-dark:#a9b4f7; --p-indigo-border-dark:#332f5e; --p-indigo-borderInteractive-dark:#6f67ae;
 
   /* semantic — light (default) */
   --color-bg: var(--p-neutral-50);
@@ -62,6 +62,9 @@
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px; --space-12:48px; --space-16:64px;
   --radius-sm:4px; --radius-md:8px; --radius-lg:12px;
   --duration-fast:120ms; --duration-base:200ms;
+  --top-bar-height:56px;
+  /* The tick in a checked task box; here because its stroke is a colour. */
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='M4 9.5L7.5 13L14 5.5' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 
 [data-theme="dark"] {
@@ -83,9 +86,9 @@
   --color-tooltip-text: var(--p-neutral-900);
   /* Design system had indigo-400 here: white text on it is 3.6:1, below AA. indigo-600 gives 7.6:1. */
   --color-accent-primary-hover: var(--p-indigo-600);
-  /* indigo-500 text on dark surfaces is 2.6–3.5:1; indigo-300 is 5.7–7.5:1. */
-  --color-accent-text: var(--p-indigo-300);
-  --color-accent-text-hover: color-mix(in srgb, var(--p-indigo-300), var(--p-indigo-400));
+  /* indigo-500 text on dark surfaces is 2.6–3.5:1; this lighter indigo from the canvas is well above 4.5:1. */
+  --color-accent-text: var(--p-indigo-accent-dark);
+  --color-accent-text-hover: color-mix(in srgb, var(--p-indigo-accent-dark), var(--p-indigo-400));
   --color-accent-secondary: var(--p-teal-300);
   --color-accent-secondary-hover: var(--p-teal-400);
   --color-danger: var(--p-danger-300dark);
