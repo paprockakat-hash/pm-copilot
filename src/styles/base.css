@@ -1,6 +1,9 @@
 /* Page basics and layout primitives. Components keep their own CSS beside them. */
 * { box-sizing: border-box; }
 
+/* Keeps whatever is scrolled or tabbed to clear of the sticky top bar. */
+html { scroll-padding-top: calc(var(--top-bar-height) + var(--space-2)); }
+
 body {
   margin: 0;
   font-family: var(--font-sans);

@@ -17,6 +17,8 @@ import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
 import { Tabs } from '../components/Tabs';
 import { ThemeCard } from '../components/ThemeCard';
+import { TopBar } from '../components/TopBar';
+import { useTheme } from '../lib/theme';
 import { LEAD_DATA } from '../data/leads';
 import { CHURN } from '../data/leads/churn';
 import { DEFAULT_SOURCES, QUARTERS, THEMES } from '../data/sample';
@@ -38,7 +40,7 @@ export function Gallery() {
   const [panel, setPanel] = useState(false);
   const [fileOpen, setFileOpen] = useState(false);
   const [toast, setToast] = useState(false);
-  const dark = document.documentElement.dataset.theme === 'dark';
+  const dark = useTheme() === 'dark';
 
   return (
     <div className="gallery">
@@ -49,6 +51,10 @@ export function Gallery() {
           <a href={dark ? '?theme=light' : '?theme=dark'}>switch to {dark ? 'light' : 'dark'}</a>.
         </p>
       </header>
+
+      <Specimen name="TopBar">
+        <TopBar />
+      </Specimen>
 
       <Specimen name="Button">
         <div className="gallery__row">

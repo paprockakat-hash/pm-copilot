@@ -22,7 +22,7 @@ Stack: Vite + React + TypeScript, react-router, plain CSS. No backend, no accoun
   - `npm run check:tokens` fails on any hard-coded colour outside `src/styles/tokens.css`.
   - `npm test` runs the Vitest unit tests (`*.test.ts`).
   - `npm run build` type-checks (`tsc -b`) and builds to `dist/`.
-- To see dark mode, add `?theme=dark` to the URL (or `?theme=light`); otherwise the app follows the OS setting.
+- The app follows the OS light/dark setting until the top bar's switch is used; that choice is remembered. `?theme=dark` or `?theme=light` in the URL overrides both.
 
 ## Deploy
 
@@ -47,9 +47,10 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `--color-selected-bg` — active nav item / selected row tint (was an inline `color-mix`).
 - `--gradient-empty` — the empty-state icon gradient.
 - `--color-danger-fill` — fill for danger buttons. `--color-danger` is a text colour; white on it is 2.3:1 in dark mode.
-- `--color-accent-text` — accent as a text colour (ghost buttons, links, selected tab and nav, current step). Light: indigo-600 like the fill; dark: indigo-300, because indigo-500 text on dark surfaces is 2.6–3.5:1. Use `--color-accent-primary` only for fills and borders.
+- `--color-accent-text` — accent as a text colour (ghost buttons, links, selected tab and nav, current step). Light: indigo-600 like the fill; dark: `#a9b4f7` (the canvas's colour), because indigo-500 text on dark surfaces is 2.6–3.5:1. Use `--color-accent-primary` only for fills and borders.
 - Dark `--color-accent-primary-hover` is indigo-600 (was indigo-400: white text on it is 3.6:1).
 - `--color-tooltip-bg` / `--color-tooltip-text` — chart tooltip.
+- `--top-bar-height` and `--icon-check` (the tick in a task box).
 - `--color-logo-accent`, `--color-logo-bg`, `--color-nav-active-*`, `--font-wordmark` — brand, third-party logos and the active nav item.
 
 ## Components (`src/components/`)
@@ -75,6 +76,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `FileRow` | Expandable spec file row with status badge and optional action |
 | `AutoTextArea` | Textarea that grows with its text |
 | `Toast` | Message with one action (Undo); stays until used or dismissed |
+| `TopBar` | Sticky bar on every screen (inside `AppShell`): company, theme switch and profile; only the switch works |
 | `MetricCard` / `MetricChart` | A product metric with its chart: line, funnel, paired dots, histogram, ranked bars, trend lines or hourly columns. Line, trend and hourly charts are read by hover or arrow keys |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
@@ -87,7 +89,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `src/screens/` — one folder per route: Leads, LeadWorkspace, Discovery, Connections
 - `src/gallery/` — component gallery page at `/gallery`
 - `src/data/` — mock dataset and its types (`leads/` holds one file per sample lead)
-- `src/lib/` — localStorage hook, theme helper
+- `src/lib/` — localStorage hook, theme choice
 
 ## Specs and Build
 
