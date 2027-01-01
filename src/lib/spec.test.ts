@@ -1,21 +1,31 @@
 import { describe, expect, it } from 'vitest';
-import { OPPORTUNITIES } from '../data/sample';
-import { SPEC_DRAFTS } from '../data/specs';
-import { addChange, buildProgress, countAssumptions, makeSpec, proofLabel, removeChange, removeTask, restore, specMarkdown, specSummary } from './spec';
+import { LEAD_DATA } from '../data/leads';
+import { CHURN } from '../data/leads/churn';
+import { addChange, buildProgress, countAssumptions, makeSpec, proofLabel, removeChange, removeTask, restore, specMarkdown, specSummary, startedSpecs } from './spec';
 
-const pricing = OPPORTUNITIES[0];
-const spec = makeSpec(pricing);
+const pricing = CHURN.opportunities[0];
+const spec = makeSpec(pricing, CHURN.specs[pricing.id]);
 
 describe('spec drafts', () => {
   it('cover every opportunity, and every reference points at real evidence', () => {
-    for (const o of OPPORTUNITIES) {
-      const d = SPEC_DRAFTS[o.id];
+    for (const { opportunities, specs } of Object.values(LEAD_DATA)) for (const o of opportunities) {
+      const d = specs[o.id];
       for (const c of d.changes) {
         expect(c.quoteRefs.every((i) => o.quotes[i])).toBe(true);
         expect(c.metricRefs.every((i) => o.metrics[i])).toBe(true);
       }
       expect(d.tasks.every((t) => d.changes.some((c) => c.id === t.changeId))).toBe(true);
     }
+  });
+});
+
+describe('started specs', () => {
+  it('leave the sample leads at different stages', () => {
+    const statuses = (id: string) => Object.values(startedSpecs(LEAD_DATA[id])).map((s) => s.status);
+    expect(statuses('q3-churn')).toEqual([]);
+    expect(statuses('onboarding')).toEqual(['Draft']);
+    expect(statuses('enterprise')).toEqual([]);
+    expect(statuses('rate-limit')).toEqual(['Ready', 'Draft']);
   });
 });
 

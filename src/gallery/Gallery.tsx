@@ -17,7 +17,9 @@ import { Quote } from '../components/Quote';
 import { SourceRow } from '../components/SourceRow';
 import { Tabs } from '../components/Tabs';
 import { ThemeCard } from '../components/ThemeCard';
-import { DEFAULT_SOURCES, OPPORTUNITIES, QUARTERS, THEMES } from '../data/sample';
+import { LEAD_DATA } from '../data/leads';
+import { CHURN } from '../data/leads/churn';
+import { DEFAULT_SOURCES, QUARTERS, THEMES } from '../data/sample';
 import './Gallery.css';
 
 function Specimen({ name, children }: { name: string; children: ReactNode }) {
@@ -72,11 +74,11 @@ export function Gallery() {
 
       <Specimen name="Quote">
         <Quote {...THEMES[0].quote} />
-        <Quote {...OPPORTUNITIES[0].quotes[0]} />
+        <Quote {...CHURN.opportunities[0].quotes[0]} />
       </Specimen>
 
       <Specimen name="Metric">
-        <Metric {...OPPORTUNITIES[0].metrics[0]} />
+        <Metric {...CHURN.opportunities[0].metrics[0]} />
       </Specimen>
 
       <Specimen name="Field">
@@ -117,7 +119,7 @@ export function Gallery() {
 
       <Specimen name="MetricCard and MetricChart">
         <ul className="metric-card-list">
-          {OPPORTUNITIES.flatMap((o) => o.metrics.flatMap((m) => (m.chart ? [<MetricCard key={m.text} {...m} chart={m.chart} opportunity={o.title} />] : [])))}
+          {Object.values(LEAD_DATA).flatMap((d) => d.opportunities).flatMap((o) => o.metrics.flatMap((m) => (m.chart ? [<MetricCard key={m.text} {...m} chart={m.chart} opportunity={o.title} />] : [])))}
         </ul>
       </Specimen>
 
@@ -131,8 +133,8 @@ export function Gallery() {
 
       <Specimen name="OpportunityRow">
         <ul className="opportunity-list">
-          <OpportunityRow opportunity={OPPORTUNITIES[0]} specCreated={false} onShowEvidence={() => setPanel(true)} onBuildSpec={() => setModal(true)} />
-          <OpportunityRow opportunity={OPPORTUNITIES[2]} specCreated onShowEvidence={() => setPanel(true)} onBuildSpec={() => {}} />
+          <OpportunityRow opportunity={CHURN.opportunities[0]} specCreated={false} onShowEvidence={() => setPanel(true)} onBuildSpec={() => setModal(true)} />
+          <OpportunityRow opportunity={CHURN.opportunities[2]} specCreated onShowEvidence={() => setPanel(true)} onBuildSpec={() => {}} />
         </ul>
       </Specimen>
 

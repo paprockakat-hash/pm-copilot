@@ -1,21 +1,19 @@
 import { MetricCard } from '../../components/MetricCard';
 import { OpportunityRow } from '../../components/OpportunityRow';
-import { OPPORTUNITIES } from '../../data/sample';
-import type { Opportunity, Spec } from '../../data/types';
-import { leadSummary } from './content';
+import type { LeadData, Opportunity, Spec } from '../../data/types';
 
 interface EvidenceTabProps {
+  data: LeadData;
   specs: Record<string, Spec>;
   onShowEvidence: (o: Opportunity) => void;
   /** Creates the draft if needed, then opens it under Specs. */
   onBuildSpec: (id: string) => void;
 }
 
-export function EvidenceTab({ specs, onShowEvidence, onBuildSpec }: EvidenceTabProps) {
-  const productMetrics = OPPORTUNITIES.flatMap((o) =>
+export function EvidenceTab({ data: { opportunities, summary }, specs, onShowEvidence, onBuildSpec }: EvidenceTabProps) {
+  const productMetrics = opportunities.flatMap((o) =>
     o.metrics.flatMap((m) => (m.chart ? [{ ...m, chart: m.chart, opportunity: o.title }] : [])),
   );
-  const summary = leadSummary(OPPORTUNITIES);
 
   return (
     <>
@@ -30,7 +28,7 @@ export function EvidenceTab({ specs, onShowEvidence, onBuildSpec }: EvidenceTabP
       <section className="section" aria-labelledby="ranked-title">
         <h2 className="h2" id="ranked-title">Ranked opportunities</h2>
         <ul className="opportunity-list" aria-labelledby="ranked-title">
-          {OPPORTUNITIES.map((o) => (
+          {opportunities.map((o) => (
             <OpportunityRow
               key={o.id}
               opportunity={o}
@@ -47,10 +45,10 @@ export function EvidenceTab({ specs, onShowEvidence, onBuildSpec }: EvidenceTabP
         <p>{summary.lead}</p>
         <ul className="lead-workspace__stages" aria-label="Where each opportunity shows up">
           {summary.stages.map((s) => (
-            <li key={s.stage} className="lead-workspace__stage">
+            <li key={s.opportunityId} className="lead-workspace__stage">
               <span className="lead-workspace__stage-name">{s.stage}</span>
               <div>
-                <p className="lead-workspace__stage-title">{s.title}</p>
+                <p className="lead-workspace__stage-title">{opportunities.find((o) => o.id === s.opportunityId)!.title}</p>
                 <p className="lead-workspace__stage-text">{s.text}</p>
               </div>
             </li>

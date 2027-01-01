@@ -3,13 +3,13 @@ import { Badge } from '../../components/Badge';
 import { Button } from '../../components/Button';
 import { EmptyState } from '../../components/EmptyState';
 import { FileRow } from '../../components/FileRow';
-import { OPPORTUNITIES } from '../../data/sample';
 import type { EvidenceRefs, Opportunity, Spec } from '../../data/types';
 import { copyText } from '../../lib/clipboard';
 import { buildProgress, specMarkdown } from '../../lib/spec';
 import { Proof } from './SpecDocument';
 
 interface BuildTabProps {
+  opportunities: Opportunity[];
   specs: Record<string, Spec>;
   openId: string | null;
   onToggle: (id: string) => void;
@@ -17,9 +17,9 @@ interface BuildTabProps {
   onShowEvidence: (o: Opportunity, only?: EvidenceRefs & { title: string }) => void;
 }
 
-export function BuildTab({ specs, openId, onToggle, onTick, onShowEvidence }: BuildTabProps) {
+export function BuildTab({ opportunities, specs, openId, onToggle, onTick, onShowEvidence }: BuildTabProps) {
   const [copied, setCopied] = useState<{ id: string; ok: boolean } | null>(null);
-  const ready = OPPORTUNITIES.filter((o) => specs[o.id]?.status === 'Ready');
+  const ready = opportunities.filter((o) => specs[o.id]?.status === 'Ready');
 
   if (!ready.length) {
     return (
