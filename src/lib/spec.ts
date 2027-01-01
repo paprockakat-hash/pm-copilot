@@ -1,10 +1,16 @@
-import { SPEC_DRAFTS } from '../data/specs';
-import type { Opportunity, Spec, SpecChange, SpecTask } from '../data/types';
+import type { LeadData, Opportunity, Spec, SpecChange, SpecDraft, SpecTask } from '../data/types';
 
 const count = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function makeSpec(o: Opportunity): Spec {
-  return { ...SPEC_DRAFTS[o.id], title: o.title, status: 'Draft', edited: 'Created just now' };
+export function makeSpec(o: Opportunity, draft: SpecDraft): Spec {
+  return { ...draft, title: o.title, status: 'Draft', edited: 'Created just now' };
+}
+
+/** The specs a lead already has when it is first opened. */
+export function startedSpecs({ opportunities, specs, started = {} }: LeadData): Record<string, Spec> {
+  return Object.fromEntries(
+    Object.entries(started).map(([id, meta]) => [id, { ...makeSpec(opportunities.find((o) => o.id === id)!, specs[id]), ...meta }]),
+  );
 }
 
 export const hasEvidence = (quoteRefs: number[], metricRefs: number[]) => quoteRefs.length + metricRefs.length > 0;

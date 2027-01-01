@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Navigate, useParams } from 'react-router';
 import { AppShell } from '../../components/AppShell';
 import { Button } from '../../components/Button';
@@ -8,10 +8,10 @@ import { PageHeader } from '../../components/PageHeader';
 import { Quote } from '../../components/Quote';
 import { Tabs, tabId } from '../../components/Tabs';
 import { Toast } from '../../components/Toast';
-import { OPPORTUNITIES } from '../../data/sample';
+import { leadData } from '../../data/leads';
 import type { EvidenceRefs, Opportunity, Spec } from '../../data/types';
 import { useLeads } from '../../lib/leads';
-import { makeSpec, removeChange, removeTask, restore, type Removal } from '../../lib/spec';
+import { makeSpec, removeChange, removeTask, restore, startedSpecs, type Removal } from '../../lib/spec';
 import { usePersistentState } from '../../lib/storage';
 import { BuildTab } from './BuildTab';
 import { STEPS, type StepId } from './content';
@@ -31,7 +31,12 @@ export function LeadWorkspace() {
   const { leadId = '' } = useParams();
   const [leads] = useLeads();
   const lead = leads.find((l) => l.id === leadId);
-  const [specs, setSpecs] = usePersistentState<Record<string, Spec>>(`lead.${leadId}.specs`, {});
+  const data = leadData(leadId);
+  // What the lead starts with, overlaid with what has been saved in this browser.
+  const initial = useMemo(() => startedSpecs(data), [data]);
+  const [saved, setSaved] = usePersistentState<Record<string, Spec>>(`lead.${leadId}.specs`, {});
+  const specs = { ...initial, ...saved };
+  const setSpecs = (change: (all: Record<string, Spec>) => Record<string, Spec>) => setSaved((s) => change({ ...initial, ...s }));
   const [step, setStep] = useState<StepId>('decide');
   const [openSpecId, setOpenSpecId] = useState<string | null>(null);
   // undefined = not chosen yet, so the first ready spec is open.
@@ -48,8 +53,8 @@ export function LeadWorkspace() {
   const goToStep = (next: StepId) => { setStep(next); setOpenSpecId(null); setUndo(null); };
 
   const buildSpec = (id: string) => {
-    const opportunity = OPPORTUNITIES.find((o) => o.id === id)!;
-    setSpecs((all) => (all[id] ? all : { ...all, [id]: makeSpec(opportunity) }));
+    const opportunity = data.opportunities.find((o) => o.id === id)!;
+    setSpecs((all) => (all[id] ? all : { ...all, [id]: makeSpec(opportunity, data.specs[id]) }));
     goToStep('spec');
     setOpenSpecId(id);
     focusOpenSpec.current = true;
@@ -75,7 +80,7 @@ export function LeadWorkspace() {
   const quotes = evidence ? (evidence.only ? evidence.only.quoteRefs.map((i) => evidence.opportunity.quotes[i]) : evidence.opportunity.quotes) : [];
   const metrics = evidence ? (evidence.only ? evidence.only.metricRefs.map((i) => evidence.opportunity.metrics[i]) : evidence.opportunity.metrics) : [];
 
-  const firstReady = OPPORTUNITIES.find((o) => specs[o.id]?.status === 'Ready')?.id ?? null;
+  const firstReady = data.opportunities.find((o) => specs[o.id]?.status === 'Ready')?.id ?? null;
   const shownBuildId = openBuildId === undefined ? firstReady : openBuildId;
 
   return (
@@ -100,9 +105,10 @@ export function LeadWorkspace() {
       </section>
 
       <div id={STEP_PANEL_ID} role="tabpanel" aria-labelledby={tabId(step)}>
-        {step === 'decide' && <EvidenceTab specs={specs} onShowEvidence={showEvidence} onBuildSpec={buildSpec} />}
+        {step === 'decide' && <EvidenceTab data={data} specs={specs} onShowEvidence={showEvidence} onBuildSpec={buildSpec} />}
         {step === 'spec' && (
           <SpecsTab
+            opportunities={data.opportunities}
             specs={specs}
             openId={openSpecId}
             onToggle={(id) => { setOpenSpecId((open) => (open === id ? null : id)); setUndo(null); }}
@@ -117,6 +123,7 @@ export function LeadWorkspace() {
         )}
         {step === 'build' && (
           <BuildTab
+            opportunities={data.opportunities}
             specs={specs}
             openId={shownBuildId}
             onToggle={(id) => setOpenBuildId(shownBuildId === id ? null : id)}

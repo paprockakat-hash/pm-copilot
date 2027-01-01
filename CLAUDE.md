@@ -75,7 +75,7 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 | `FileRow` | Expandable spec file row with status badge and optional action |
 | `AutoTextArea` | Textarea that grows with its text |
 | `Toast` | Message with one action (Undo); stays until used or dismissed |
-| `MetricCard` / `MetricChart` | A product metric with a line or bar chart (line: hover or arrow keys) |
+| `MetricCard` / `MetricChart` | A product metric with its chart: line, funnel, paired dots, histogram, ranked bars, trend lines or hourly columns. Line, trend and hourly charts are read by hover or arrow keys |
 | `ThemeCard` | Discovery theme with badge, quote and actions |
 | `OpportunityRow` | Ranked opportunity with badge, evidence chip and action |
 | `SourceRow` | Connector row with logo, description and connect action |
@@ -86,9 +86,9 @@ These are now part of the design system (v2.1, see the changelog in `design-syst
 - `src/components/` — reusable UI, each with its CSS
 - `src/screens/` — one folder per route: Leads, LeadWorkspace, Discovery, Connections
 - `src/gallery/` — component gallery page at `/gallery`
-- `src/data/` — mock dataset and its types
+- `src/data/` — mock dataset and its types (`leads/` holds one file per sample lead)
 - `src/lib/` — localStorage hook, theme helper
 
 ## Specs and Build
 
-Spec drafts are mock data (`src/data/specs.ts`); the logic (summary, progress, add/remove/undo, copyable markdown) is pure and tested in `src/lib/spec.ts`. A lead's specs are saved under `lead.<id>.specs`.
+Each sample lead's opportunities, spec drafts and summary live in one file in `src/data/leads/`; a lead made from Discovery shows the churn sample. The logic (summary, progress, add/remove/undo, copyable markdown) is pure and tested in `src/lib/spec.ts`. A lead's specs are saved under `lead.<id>.specs`, on top of the specs the lead starts with (`started` in its data file).

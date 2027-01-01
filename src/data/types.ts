@@ -1,6 +1,6 @@
 export type Confidence = 'high' | 'medium' | 'low';
 
-export type LeadStage = 'Synthesis' | 'Opportunities' | 'Spec';
+export type LeadStage = 'Evidence' | 'Specs';
 
 export interface Lead {
   id: string;
